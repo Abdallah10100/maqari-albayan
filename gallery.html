@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتبة الصور والفيديو - مقارئ البيان</title>
+  <link rel="stylesheet" href="css/style.css">`n  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    .gallery-full-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gallery-full-item { position: relative; border-radius: var(--radius-md); overflow: hidden; cursor: pointer; aspect-ratio: 1/1; }
+    .gallery-full-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .gallery-full-item:hover img { transform: scale(1.1); }
+    .gallery-full-item .overlay { position: absolute; inset: 0; background: rgba(26,92,58,0.6); display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--transition); color: white; font-size: 2rem; }
+    .gallery-full-item:hover .overlay { opacity: 1; }
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .video-card { background: var(--white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; transition: var(--transition); }
+    .video-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .video-thumb { position: relative; height: 180px; background: var(--primary-dark); display: flex; align-items: center; justify-content: center; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+    .video-thumb .play-btn { position: absolute; width: 56px; height: 56px; background: rgba(201,168,76,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; padding-left: 4px; transition: transform 0.3s; }
+    .video-card:hover .play-btn { transform: scale(1.1); }
+    .video-card-body { padding: 16px; }
+    .video-card-body h3 { font-size: 0.9rem; color: var(--dark); }
+    .video-card-body span { font-size: 0.78rem; color: var(--gray); }
+    @media (max-width:900px) { .gallery-full-grid { grid-template-columns: repeat(3, 1fr); } .video-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width:600px) { .gallery-full-grid { grid-template-columns: 1fr 1fr; } .video-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner"><div class="topbar-left"><a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a></div><div class="topbar-right"><div class="topbar-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div><div class="lang-switcher"><button data-lang="ar" class="active">عربي</button><button data-lang="en">EN</button></div>`n      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button></div></div></div>
+<nav class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="navbar-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="brand-text"><span class="brand-name">مقارئ البيان</span><span class="brand-sub">Maqari Al-Bayan</span></div></a>
+  <ul class="nav-menu" id="navMenu"><li><a href="index.html" class="nav-link">الرئيسية</a></li><li><a href="about.html" class="nav-link">عن الجمعية</a></li><li><a href="programs.html" class="nav-link">البرامج</a></li><li><a href="governance.html" class="nav-link">الحوكمة</a></li><li><a href="volunteer.html" class="nav-link">التطوع</a></li><li><a href="news.html" class="nav-link active">المركز الإعلامي</a></li><li><a href="contact.html" class="nav-link">اتصل بنا</a></li></ul>
+  <div class="nav-actions"><a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a><button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="page-header"><div class="container page-header-content"><h1>مكتبة الصور والفيديو</h1><nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><a href="news.html">المركز الإعلامي</a><span>/</span><span>مكتبة الميديا</span></nav></div></div>
+
+<!-- Photos -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">الصور</span><h2 class="section-title">مكتبة الصور</h2><p class="section-subtitle">لحظات من رحلة تعليم القرآن حول العالم</p></div>
+    <div class="gallery-full-grid fade-in">
+      <div class="gallery-full-item"><img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=400&auto=format&fit=crop" alt="صورة 1"><div class="overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="gallery-full-item"><img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=400&auto=format&fit=crop" alt="صورة 2"><div class="overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="gallery-full-item"><img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=400&auto=format&fit=crop" alt="صورة 3"><div class="overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="gallery-full-item"><img src="https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?w=400&auto=format&fit=crop" alt="صورة 4"><div class="overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="gallery-full-item"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&auto=format&fit=crop" alt="صورة 5"><div class="overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="gallery-full-item"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=400&auto=format&fit=crop" alt="صورة 6"><div class="overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="gallery-full-item"><img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=400&auto=format&fit=crop&sat=-30" alt="صورة 7"><div class="overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="gallery-full-item"><img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=400&auto=format&fit=crop&hue=180" alt="صورة 8"><div class="overlay"><i class="fas fa-search-plus"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Videos -->
+<section class="section" style="background:var(--off-white);" id="videos">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">الفيديو</span><h2 class="section-title">مكتبة الفيديو</h2></div>
+    <div class="video-grid">
+      <div class="video-card fade-in"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=400&auto=format&fit=crop" alt=""><div class="play-btn"><i class="fas fa-play"></i></div></div><div class="video-card-body"><h3>فيديو تعريفي بجمعية مقارئ البيان</h3><span>5:32 • 12 مايو 2026</span></div></div>
+      <div class="video-card fade-in fade-in-delay-1"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=400&auto=format&fit=crop" alt=""><div class="play-btn"><i class="fas fa-play"></i></div></div><div class="video-card-body"><h3>تقرير مشروع رمضان 1447هـ</h3><span>8:15 • 1 أبريل 2026</span></div></div>
+      <div class="video-card fade-in fade-in-delay-2"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&auto=format&fit=crop" alt=""><div class="play-btn"><i class="fas fa-play"></i></div></div><div class="video-card-body"><h3>شهادات الطلاب من جميع أنحاء العالم</h3><span>12:40 • 15 مارس 2026</span></div></div>
+      <div class="video-card fade-in"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=400&auto=format&fit=crop" alt=""><div class="play-btn"><i class="fas fa-play"></i></div></div><div class="video-card-body"><h3>كيف تنضم لبرامج جمعية مقارئ البيان</h3><span>3:22 • 5 فبراير 2026</span></div></div>
+      <div class="video-card fade-in fade-in-delay-1"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?w=400&auto=format&fit=crop" alt=""><div class="play-btn"><i class="fas fa-play"></i></div></div><div class="video-card-body"><h3>التقرير السنوي 2025 - إنجازات وأرقام</h3><span>10:05 • 10 يناير 2026</span></div></div>
+      <div class="video-card fade-in fade-in-delay-2"><div class="video-thumb" style="background:var(--primary);"><div class="play-btn" style="width:70px;height:70px;font-size:1.5rem;"><i class="fas fa-broadcast-tower"></i></div></div><div class="video-card-body"><h3>البث المباشر - حلقات مفتوحة</h3><span style="color:var(--primary); font-weight:700;">🔴 مباشر الآن</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="footer-brand-name">مقارئ البيان</div><p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية.</p><div class="footer-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div><div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">عن الجمعية</a></li><li><a href="programs.html">البرامج</a></li><li><a href="news.html">الأخبار</a></li><li><a href="donate.html">تبرع الآن</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div><div class="footer-col"><h4>المكتبة</h4><ul class="footer-links"><li><a href="gallery.html">مكتبة الصور</a></li><li><a href="gallery.html#videos">مكتبة الفيديو</a></li><li><a href="news.html">الأخبار</a></li></ul></div><div class="footer-col"><h4>الحسابات البنكية</h4><div class="footer-bank"><label>بنك الراجحي</label><span>SA12 8000 0123 4567 8901 2345</span></div><div style="margin-top:14px;"><a href="donate.html" class="btn btn-gold" style="padding:10px 20px; font-size:0.85rem; width:100%; justify-content:center;"><i class="fas fa-heart"></i> تبرع الآن</a></div></div></div></div><div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 جمعية مقارئ البيان. جميع الحقوق محفوظة.</span></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/script.js"></script>`n<script src="js/enhancements.js"></script>`n</body>
+</html>
+

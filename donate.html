@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تبرع الآن - مقارئ البيان</title>
+  <link rel="stylesheet" href="css/style.css">`n  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    .donate-hero { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+    .donate-hero::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:60px; background:var(--off-white); clip-path:ellipse(55% 100% at 50% 100%); }
+    .donate-hero h1 { color: white; font-size: clamp(1.8rem, 3vw, 2.8rem); font-family: var(--font-decorative); margin-bottom: 14px; }
+    .donate-hero p { color: rgba(255,255,255,0.8); font-size: 1.05rem; }
+    .donate-main-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
+    .donate-form-card { background: var(--white); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-md); }
+    .donate-form-card h2 { font-size: 1.5rem; color: var(--primary-dark); margin-bottom: 28px; }
+    .donate-tabs { display: flex; border-bottom: 2px solid var(--light-gray); margin-bottom: 28px; }
+    .donate-tab { padding: 11px 22px; font-family: inherit; font-size: 0.9rem; font-weight: 600; color: var(--gray); cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: var(--transition); }
+    .donate-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .amount-btn { padding: 16px; border: 2px solid var(--light-gray); border-radius: var(--radius-md); text-align: center; cursor: pointer; transition: var(--transition); background: white; font-family: inherit; }
+    .amount-btn .amount-label { font-size: 0.75rem; color: var(--gray); display: block; margin-bottom: 4px; }
+    .amount-btn .amount-value { font-size: 1.15rem; font-weight: 700; color: var(--dark); }
+    .amount-btn.active, .amount-btn:hover { border-color: var(--primary); background: rgba(26,92,58,0.05); }
+    .amount-btn.active .amount-value { color: var(--primary); }
+    .donate-input-wrap { position: relative; margin-bottom: 20px; }
+    .donate-input-wrap input { width: 100%; padding: 14px 16px 14px 60px; border: 2px solid var(--light-gray); border-radius: var(--radius-md); font-size: 1.1rem; font-family: inherit; }
+    .donate-input-wrap input:focus { outline: none; border-color: var(--primary); }
+    .donate-input-wrap .currency { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; color: var(--gray); font-weight: 600; }
+    [dir="rtl"] .donate-input-wrap input { padding: 14px 60px 14px 16px; }
+    [dir="rtl"] .donate-input-wrap .currency { right: 16px; left: auto; }
+    .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    .payment-method { padding: 14px; border: 2px solid var(--light-gray); border-radius: var(--radius-md); display: flex; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); }
+    .payment-method.active, .payment-method:hover { border-color: var(--primary); background: rgba(26,92,58,0.04); }
+    .payment-method i { font-size: 1.2rem; color: var(--primary); }
+    .payment-method span { font-size: 0.85rem; font-weight: 600; }
+    .donate-sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .sidebar-card { background: var(--white); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.06); }
+    .sidebar-card h4 { font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 16px; border-bottom: 1px solid var(--light-gray); padding-bottom: 10px; }
+    .donation-impact { display: flex; flex-direction: column; gap: 12px; }
+    .impact-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(26,92,58,0.05); border-radius: var(--radius-sm); }
+    .impact-icon { width: 38px; height: 38px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+    .impact-text strong { display: block; font-size: 0.82rem; color: var(--primary-dark); }
+    .impact-text span { font-size: 0.76rem; color: var(--gray); }
+    .bank-list { display: flex; flex-direction: column; gap: 12px; }
+    .bank-list-item { padding: 12px; background: var(--off-white); border-radius: var(--radius-sm); }
+    .bank-list-item .b-name { font-size: 0.78rem; color: var(--gray); margin-bottom: 4px; }
+    .bank-list-item .b-iban { font-size: 0.82rem; font-weight: 700; color: var(--primary-dark); }
+    .zakat-banner { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: var(--radius-md); padding: 20px; color: white; text-align: center; }
+    .zakat-banner i { font-size: 2rem; margin-bottom: 10px; display: block; }
+    .zakat-banner h4 { margin-bottom: 6px; }
+    .zakat-banner p { font-size: 0.82rem; opacity: 0.9; margin-bottom: 14px; }
+    @media (max-width:900px) { .donate-main-grid { grid-template-columns: 1fr; } .donate-sidebar { order: -1; } }
+    @media (max-width:500px) { .amount-grid { grid-template-columns: 1fr 1fr; } .payment-methods { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner"><div class="topbar-left"><a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a></div><div class="topbar-right"><div class="topbar-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div><div class="lang-switcher"><button data-lang="ar" class="active">عربي</button><button data-lang="en">EN</button></div>`n      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button></div></div></div>
+<nav class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="navbar-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="brand-text"><span class="brand-name">مقارئ البيان</span><span class="brand-sub">Maqari Al-Bayan</span></div></a>
+  <ul class="nav-menu" id="navMenu"><li><a href="index.html" class="nav-link">الرئيسية</a></li><li><a href="about.html" class="nav-link">عن الجمعية</a></li><li><a href="programs.html" class="nav-link">البرامج والمشاريع</a></li><li><a href="governance.html" class="nav-link">الحوكمة</a></li><li><a href="volunteer.html" class="nav-link">التطوع</a></li><li><a href="news.html" class="nav-link">المركز الإعلامي</a></li><li><a href="contact.html" class="nav-link">اتصل بنا</a></li></ul>
+  <div class="nav-actions"><a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a><button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button></div>
+</div></nav>
+
+<div class="donate-hero">
+  <div class="container">
+    <span class="section-tag" style="background:rgba(201,168,76,0.2); color:var(--gold-light); border-color:rgba(201,168,76,0.4); display:inline-block; margin-bottom:16px;">ساهم في نشر القرآن</span>
+    <h1>تبرعك يُعلِّم القرآن حول العالم</h1>
+    <p>بتبرعك تُشارك في إيصال نور القرآن لملايين المسلمين في أرجاء المعمورة</p>
+  </div>
+</div>
+
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="donate-main-grid">
+      <div class="donate-form-card fade-in">
+        <h2>اختر مبلغ تبرعك</h2>
+        <div class="donate-tabs">
+          <button class="donate-tab active">تبرع عام</button>
+          <button class="donate-tab">زكاة</button>
+          <button class="donate-tab">صدقة جارية</button>
+          <button class="donate-tab">كفالة معلم</button>
+        </div>
+        <div class="amount-grid">
+          <button class="amount-btn"><span class="amount-label">تعليم لشهر</span><span class="amount-value">50 ر.س</span></button>
+          <button class="amount-btn active"><span class="amount-label">تعليم لطالبين</span><span class="amount-value">100 ر.س</span></button>
+          <button class="amount-btn"><span class="amount-label">حلقة كاملة</span><span class="amount-value">250 ر.س</span></button>
+          <button class="amount-btn"><span class="amount-label">شهر تعليم</span><span class="amount-value">500 ر.س</span></button>
+          <button class="amount-btn"><span class="amount-label">كفالة طالب</span><span class="amount-value">1,000 ر.س</span></button>
+          <button class="amount-btn"><span class="amount-label">أخرى</span><span class="amount-value">مبلغ آخر</span></button>
+        </div>
+        <div class="donate-input-wrap">
+          <input type="number" value="100" min="1" placeholder="أدخل المبلغ">
+          <span class="currency">ريال</span>
+        </div>
+        <div class="form-group"><label>اسم المتبرع (اختياري)</label><input type="text" placeholder="اسمك الكامل" style="width:100%; padding:12px 16px; border:1.5px solid rgba(0,0,0,0.12); border-radius:var(--radius-sm); font-family:inherit; font-size:0.9rem;"></div>
+        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" placeholder="للحصول على إيصال التبرع" style="width:100%; padding:12px 16px; border:1.5px solid rgba(0,0,0,0.12); border-radius:var(--radius-sm); font-family:inherit; font-size:0.9rem;"></div>
+        <p style="font-size:0.85rem; color:var(--gray); margin-bottom:16px; font-weight:600;">طريقة الدفع:</p>
+        <div class="payment-methods">
+          <div class="payment-method active"><i class="fas fa-credit-card"></i><span>بطاقة ائتمانية</span></div>
+          <div class="payment-method"><i class="fas fa-mobile-alt"></i><span>Apple/STC Pay</span></div>
+          <div class="payment-method"><i class="fas fa-university"></i><span>تحويل بنكي</span></div>
+          <div class="payment-method"><i class="fas fa-hand-holding-usd"></i><span>مدى</span></div>
+        </div>
+        <button class="btn btn-gold" style="width:100%; justify-content:center; font-size:1rem; padding:16px;">
+          <i class="fas fa-heart"></i> إتمام التبرع الآن
+        </button>
+        <p style="font-size:0.75rem; color:var(--gray); text-align:center; margin-top:12px;"><i class="fas fa-lock"></i> جميع المدفوعات آمنة ومشفرة</p>
+      </div>
+
+      <div class="donate-sidebar fade-in fade-in-delay-1">
+        <div class="sidebar-card">
+          <h4><i class="fas fa-chart-line" style="color:var(--primary);"></i> أثر تبرعك</h4>
+          <div class="donation-impact">
+            <div class="impact-item"><div class="impact-icon"><i class="fas fa-book-open"></i></div><div class="impact-text"><strong>50 ريال</strong><span>تعليم طالب لمدة شهر كامل</span></div></div>
+            <div class="impact-item"><div class="impact-icon"><i class="fas fa-users"></i></div><div class="impact-text"><strong>250 ريال</strong><span>تجهيز حلقة قرآنية لشهر</span></div></div>
+            <div class="impact-item"><div class="impact-icon"><i class="fas fa-chalkboard-teacher"></i></div><div class="impact-text"><strong>1,000 ريال</strong><span>كفالة معلم لمدة شهر</span></div></div>
+            <div class="impact-item"><div class="impact-icon"><i class="fas fa-globe"></i></div><div class="impact-text"><strong>5,000 ريال</strong><span>برنامج تعليمي لدولة كاملة</span></div></div>
+          </div>
+        </div>
+
+        <div class="zakat-banner" id="zakat">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h4>هل تريد إخراج زكاتك؟</h4>
+          <p>يمكنك إخراج زكاة مالك عبر الجمعية مع ضمان صرفها في مصارفها الشرعية الصحيحة.</p>
+          <a href="#" class="btn" style="background:rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); padding:9px 18px;">احسب زكاتك</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h4><i class="fas fa-university" style="color:var(--primary);"></i> حسابات بنكية</h4>
+          <div class="bank-list">
+            <div class="bank-list-item"><div class="b-name">بنك الراجحي</div><div class="b-iban">SA12 8000 0123 4567 8901 2345</div></div>
+            <div class="bank-list-item"><div class="b-name">البنك الأهلي السعودي</div><div class="b-iban">SA98 1000 0234 5678 9012 3456</div></div>
+            <div class="bank-list-item"><div class="b-name">بنك الإنماء</div><div class="b-iban">SA45 0500 0345 6789 0123 4567</div></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" style="text-align:center; background:rgba(26,92,58,0.04);">
+          <i class="fas fa-phone-alt" style="font-size:1.8rem; color:var(--primary); margin-bottom:12px; display:block;"></i>
+          <h4 style="margin-bottom:8px; font-size:0.95rem;">للتبرع هاتفيًا</h4>
+          <a href="tel:+966563435000" style="font-size:1.1rem; font-weight:700; color:var(--primary);">+966-56-343-5000</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div class="footer-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="footer-brand-name">مقارئ البيان</div><p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية.</p><div class="footer-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+  <div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">عن الجمعية</a></li><li><a href="programs.html">البرامج</a></li><li><a href="news.html">الأخبار</a></li><li><a href="volunteer.html">التطوع</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div>
+  <div class="footer-col"><h4>التبرع</h4><ul class="footer-links"><li><a href="donate.html">تبرع عام</a></li><li><a href="donate.html#zakat">الزكاة</a></li><li><a href="donate.html">صدقة جارية</a></li><li><a href="donate.html">كفالة معلم</a></li></ul></div>
+  <div class="footer-col"><h4>الحسابات البنكية</h4><div class="footer-bank"><label>بنك الراجحي</label><span>SA12 8000 0123 4567 8901 2345</span></div><div class="footer-bank"><label>البنك الأهلي</label><span>SA98 1000 0234 5678 9012 3456</span></div></div>
+</div></div><div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 جمعية مقارئ البيان. جميع الحقوق محفوظة.</span><span><a href="governance.html">الحوكمة والشفافية</a></span></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/script.js"></script>`n<script src="js/enhancements.js"></script>`n</body>
+</html>
+

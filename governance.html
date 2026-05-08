@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الحوكمة والشفافية - مقارئ البيان</title>
+  <link rel="stylesheet" href="css/style.css">`n  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    .gov-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .gov-card { background: var(--white); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); }
+    .gov-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: rgba(26,92,58,0.2); }
+    .gov-card-icon { width: 56px; height: 56px; background: rgba(26,92,58,0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--primary); margin-bottom: 16px; }
+    .gov-card h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 10px; }
+    .gov-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+    .gov-card .btn { font-size: 0.82rem; padding: 8px 16px; }
+    .doc-list { display: flex; flex-direction: column; gap: 10px; }
+    .doc-item { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--white); border-radius: var(--radius-md); border: 1px solid rgba(0,0,0,0.06); transition: var(--transition); }
+    .doc-item:hover { border-color: var(--primary); background: rgba(26,92,58,0.02); }
+    .doc-item i { font-size: 1.3rem; color: #dc2626; flex-shrink: 0; }
+    .doc-item .doc-info h4 { font-size: 0.9rem; color: var(--dark); margin-bottom: 2px; }
+    .doc-item .doc-info span { font-size: 0.78rem; color: var(--gray); }
+    .doc-item .doc-download { margin-right: auto; color: var(--primary); font-size: 0.82rem; font-weight: 600; flex-shrink: 0; }
+    [dir="ltr"] .doc-item .doc-download { margin-right: 0; margin-left: auto; }
+    .stats-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .stats-card-sm { background: var(--white); border-radius: var(--radius-md); padding: 20px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); }
+    .stats-card-sm .num { font-size: 1.8rem; font-weight: 800; color: var(--primary); display: block; }
+    .stats-card-sm .lbl { font-size: 0.8rem; color: var(--gray); }
+    @media (max-width:900px) { .gov-cards { grid-template-columns: 1fr 1fr; } .stats-cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width:600px) { .gov-cards, .stats-cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner"><div class="topbar-left"><a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a></div><div class="topbar-right"><div class="topbar-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div><div class="lang-switcher"><button data-lang="ar" class="active">عربي</button><button data-lang="en">EN</button></div>`n      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button></div></div></div>
+<nav class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="navbar-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="brand-text"><span class="brand-name">مقارئ البيان</span><span class="brand-sub">Maqari Al-Bayan</span></div></a>
+  <ul class="nav-menu" id="navMenu"><li><a href="index.html" class="nav-link">الرئيسية</a></li><li><a href="about.html" class="nav-link">عن الجمعية</a></li><li><a href="programs.html" class="nav-link">البرامج</a></li><li><a href="governance.html" class="nav-link active">الحوكمة</a></li><li><a href="volunteer.html" class="nav-link">التطوع</a></li><li><a href="news.html" class="nav-link">المركز الإعلامي</a></li><li><a href="contact.html" class="nav-link">اتصل بنا</a></li></ul>
+  <div class="nav-actions"><a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a><button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="page-header"><div class="container page-header-content"><h1>الحوكمة والشفافية</h1><nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>الحوكمة والشفافية</span></nav></div></div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">الحوكمة</span><h2 class="section-title">نؤمن بالشفافية والمساءلة</h2><p class="section-subtitle">نلتزم بأعلى معايير الحوكمة الرشيدة وفق متطلبات وزارة الموارد البشرية والتنمية الاجتماعية</p></div>
+    <div class="gov-cards">
+      <div class="gov-card fade-in"><div class="gov-card-icon"><i class="fas fa-book-open"></i></div><h3>أدلة الحوكمة</h3><p>جميع أدلة وسياسات الحوكمة المعتمدة بالجمعية متاحة للعموم ضمانًا للشفافية.</p><a href="#" class="btn btn-outline"><i class="fas fa-download"></i> تحميل الدليل</a></div>
+      <div class="gov-card fade-in fade-in-delay-1"><div class="gov-card-icon"><i class="fas fa-scroll"></i></div><h3>اللوائح والسياسات</h3><p>لوائح وسياسات الجمعية المنظمة لعمل الجمعية وحقوق المستفيدين والمتطوعين.</p><a href="#" class="btn btn-outline"><i class="fas fa-file-alt"></i> عرض اللوائح</a></div>
+      <div class="gov-card fade-in fade-in-delay-2"><div class="gov-card-icon"><i class="fas fa-chart-bar"></i></div><h3>القوائم المالية</h3><p>القوائم المالية السنوية المراجعة من قِبل مراجع حسابات خارجي معتمد.</p><a href="#" class="btn btn-outline"><i class="fas fa-file-pdf"></i> القوائم المالية</a></div>
+      <div class="gov-card fade-in"><div class="gov-card-icon"><i class="fas fa-users"></i></div><h3>الجمعية العمومية</h3><p>محاضر اجتماعات الجمعية العمومية العادية وغير العادية وقراراتها.</p><a href="#" class="btn btn-outline"><i class="fas fa-gavel"></i> المحاضر</a></div>
+      <div class="gov-card fade-in fade-in-delay-1"><div class="gov-card-icon"><i class="fas fa-eye"></i></div><h3>الإفصاحات</h3><p>إفصاحات الجمعية العمومية ومجلس الإدارة وفق متطلبات حوكمة الجمعيات الأهلية.</p><a href="#" class="btn btn-outline"><i class="fas fa-search"></i> الإفصاحات</a></div>
+      <div class="gov-card fade-in fade-in-delay-2"><div class="gov-card-icon"><i class="fas fa-balance-scale"></i></div><h3>الميثاق الأخلاقي</h3><p>الميثاق الأخلاقي الذي يلتزم به جميع العاملين وأعضاء مجلس الإدارة.</p><a href="#" class="btn btn-outline"><i class="fas fa-handshake"></i> الميثاق</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--off-white);" id="financial">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">المالية</span><h2 class="section-title">الوثائق والقوائم المالية</h2></div>
+    <div class="doc-list fade-in">
+      <div class="doc-item"><i class="fas fa-file-pdf"></i><div class="doc-info"><h4>القوائم المالية لعام 2024م</h4><span>مراجعة خارجية معتمدة • PDF</span></div><a href="#" class="doc-download"><i class="fas fa-download"></i> تحميل</a></div>
+      <div class="doc-item"><i class="fas fa-file-pdf"></i><div class="doc-info"><h4>القوائم المالية لعام 2023م</h4><span>مراجعة خارجية معتمدة • PDF</span></div><a href="#" class="doc-download"><i class="fas fa-download"></i> تحميل</a></div>
+      <div class="doc-item"><i class="fas fa-file-pdf"></i><div class="doc-info"><h4>شهادة تسجيل الجمعية</h4><span>وزارة الموارد البشرية والتنمية الاجتماعية • PDF</span></div><a href="#" class="doc-download"><i class="fas fa-download"></i> تحميل</a></div>
+      <div class="doc-item"><i class="fas fa-file-pdf"></i><div class="doc-info"><h4>السجل التجاري</h4><span>المؤسسة العامة للزكاة والدخل • PDF</span></div><a href="#" class="doc-download"><i class="fas fa-download"></i> تحميل</a></div>
+      <div class="doc-item"><i class="fas fa-file-pdf"></i><div class="doc-info"><h4>محضر اجتماع الجمعية العمومية 2024</h4><span>الاجتماع السنوي العادي • PDF</span></div><a href="#" class="doc-download"><i class="fas fa-download"></i> تحميل</a></div>
+      <div class="doc-item"><i class="fas fa-file-pdf"></i><div class="doc-info"><h4>الخطة التشغيلية لعام 2025م</h4><span>أهداف وبرامج ومستهدفات • PDF</span></div><a href="#" class="doc-download"><i class="fas fa-download"></i> تحميل</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stats">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">إحصائيات</span><h2 class="section-title">أرقام وإحصائيات</h2></div>
+    <div style="margin-bottom:30px;"><div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px;"><a href="#" class="btn btn-outline" style="font-size:0.85rem;">إحصائيات 2023</a><a href="#" class="btn btn-primary" style="font-size:0.85rem;">إحصائيات 2024</a></div></div>
+    <div class="stats-cards fade-in">
+      <div class="stats-card-sm"><span class="num counter" data-target="15000" data-suffix="+">0</span><span class="lbl">طالب مستفيد</span></div>
+      <div class="stats-card-sm"><span class="num counter" data-target="52" data-suffix="+">0</span><span class="lbl">دولة</span></div>
+      <div class="stats-card-sm"><span class="num counter" data-target="320" data-suffix="+">0</span><span class="lbl">معلم ومعلمة</span></div>
+      <div class="stats-card-sm"><span class="num counter" data-target="800" data-suffix="+">0</span><span class="lbl">حلقة قرآنية</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="footer-brand-name">مقارئ البيان</div><p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية.</p><div class="footer-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div><div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">عن الجمعية</a></li><li><a href="programs.html">البرامج</a></li><li><a href="governance.html">الحوكمة</a></li><li><a href="donate.html">تبرع الآن</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div><div class="footer-col"><h4>الحوكمة</h4><ul class="footer-links"><li><a href="governance.html#guides">أدلة الحوكمة</a></li><li><a href="governance.html#policies">اللوائح والسياسات</a></li><li><a href="governance.html#financial">القوائم المالية</a></li><li><a href="governance.html#stats">الإحصائيات</a></li></ul></div><div class="footer-col"><h4>الحسابات البنكية</h4><div class="footer-bank"><label>بنك الراجحي</label><span>SA12 8000 0123 4567 8901 2345</span></div><div style="margin-top:14px;"><a href="donate.html" class="btn btn-gold" style="padding:10px 20px; font-size:0.85rem; width:100%; justify-content:center;"><i class="fas fa-heart"></i> تبرع الآن</a></div></div></div></div><div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 جمعية مقارئ البيان. جميع الحقوق محفوظة.</span></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/script.js"></script>`n<script src="js/enhancements.js"></script>`n</body>
+</html>
+

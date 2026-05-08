@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البرامج والمشاريع - مقارئ البيان</title>
+  <meta name="description" content="تعرف على برامج ومشاريع جمعية مقارئ البيان لتعليم القرآن للناطقين بغير العربية.">
+  <link rel="stylesheet" href="css/style.css">`n  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    .report-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .report-card { background: var(--white); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-sm); text-align: center; border: 1px solid rgba(0,0,0,0.06); transition: var(--transition); }
+    .report-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .report-card i { font-size: 2.2rem; color: var(--primary); margin-bottom: 14px; display: block; }
+    .report-card h3 { font-size: 0.95rem; color: var(--dark); margin-bottom: 8px; }
+    .report-card .btn { margin-top: 14px; font-size: 0.82rem; padding: 8px 18px; }
+    .program-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 60px; }
+    .program-detail:nth-child(even) { direction: ltr; }
+    [dir="ltr"] .program-detail:nth-child(even) { direction: rtl; }
+    .program-detail-content h2 { font-size: 1.6rem; color: var(--primary-dark); margin-bottom: 14px; }
+    .program-detail-content p { color: var(--gray); line-height: 1.8; margin-bottom: 14px; }
+    .program-detail-img { border-radius: var(--radius-lg); overflow: hidden; }
+    .program-detail-img img { width: 100%; height: 300px; object-fit: cover; }
+    .feature-list { margin: 16px 0; }
+    .feature-list li { padding: 8px 0; color: var(--text); font-size: 0.9rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .feature-list li:last-child { border: none; }
+    .feature-list li i { color: var(--primary); font-size: 0.8rem; }
+    @media (max-width:900px) { .program-detail { grid-template-columns: 1fr; } .program-detail:nth-child(even) { direction: rtl; } .report-cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width:600px) { .report-cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left"><a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a></div>
+    <div class="topbar-right">
+      <div class="topbar-social">
+        <a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+      <div class="lang-switcher"><button data-lang="ar" class="active">عربي</button><button data-lang="en">EN</button></div>`n      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button>
+    </div>
+  </div>
+</div>
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="images/logo.png" alt="مقارئ البيان">
+      <div class="brand-text"><span class="brand-name">مقارئ البيان</span><span class="brand-sub">Maqari Al-Bayan</span></div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link">الرئيسية</a></li>
+      <li class="nav-item"><a href="about.html" class="nav-link">عن الجمعية</a></li>
+      <li class="nav-item"><a href="programs.html" class="nav-link active">البرامج والمشاريع</a></li>
+      <li class="nav-item"><a href="governance.html" class="nav-link">الحوكمة</a></li>
+      <li class="nav-item"><a href="volunteer.html" class="nav-link">التطوع</a></li>
+      <li class="nav-item"><a href="news.html" class="nav-link">المركز الإعلامي</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container page-header-content">
+    <h1>البرامج والمشاريع</h1>
+    <nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>البرامج والمشاريع</span></nav>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">برامجنا التعليمية</span>
+      <h2 class="section-title">برامج متنوعة تناسب جميع الأعمار واللغات</h2>
+      <p class="section-subtitle">نقدم مجموعة متكاملة من البرامج التعليمية المصممة خصيصًا للناطقين بغير العربية</p>
+    </div>
+
+    <div id="online" class="program-detail fade-in">
+      <div class="program-detail-content">
+        <span class="section-tag">برنامج 01</span>
+        <h2>التعليم عن بُعد<br><small style="font-size:0.6em; color:var(--gray);">Online Learning</small></h2>
+        <p>برنامج تعليمي متكامل عبر الإنترنت يتيح للطلاب تلقي التعليم القرآني من منازلهم في جميع أنحاء العالم. يتميز البرنامج بجدولة مرنة تناسب مختلف المناطق الزمنية.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> حصص مباشرة عبر منصات إلكترونية معتمدة</li>
+          <li><i class="fas fa-check"></i> معلمون متخصصون من حفظة القرآن الكريم</li>
+          <li><i class="fas fa-check"></i> محتوى متعدد اللغات (إنجليزي، فرنسي، أردو، وأكثر)</li>
+          <li><i class="fas fa-check"></i> تقييم دوري وشهادات إتمام معتمدة</li>
+          <li><i class="fas fa-check"></i> مجموعات صغيرة لضمان جودة التعليم</li>
+        </ul>
+        <a href="donate.html" class="btn btn-primary"><i class="fas fa-heart"></i> ادعم هذا البرنامج</a>
+      </div>
+      <div class="program-detail-img">
+        <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&auto=format&fit=crop" alt="التعليم عن بُعد">
+      </div>
+    </div>
+
+    <div id="inperson" class="program-detail fade-in">
+      <div class="program-detail-img">
+        <img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=600&auto=format&fit=crop" alt="الحلقات الحضورية">
+      </div>
+      <div class="program-detail-content">
+        <span class="section-tag">برنامج 02</span>
+        <h2>الحلقات الحضورية<br><small style="font-size:0.6em; color:var(--gray);">In-Person Circles</small></h2>
+        <p>حلقات تحفيظ وتعليم قرآنية حضورية تُقام في المساجد والمراكز الإسلامية المعتمدة بالمملكة العربية السعودية وعدد من الدول.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> بيئة تعليمية إسلامية أصيلة</li>
+          <li><i class="fas fa-check"></i> تفاعل مباشر مع المعلمين</li>
+          <li><i class="fas fa-check"></i> مناسبة لضيوف الرحمن والمقيمين</li>
+          <li><i class="fas fa-check"></i> مجانية أو بتكلفة رمزية</li>
+        </ul>
+        <a href="donate.html" class="btn btn-primary"><i class="fas fa-heart"></i> ادعم هذا البرنامج</a>
+      </div>
+    </div>
+
+    <div id="ramadan" class="program-detail fade-in">
+      <div class="program-detail-content">
+        <span class="section-tag">برنامج 03</span>
+        <h2>مشروع رمضان القرآني<br><small style="font-size:0.6em; color:var(--gray);">Ramadan Quran Project</small></h2>
+        <p>مشروع موسمي متميز ينشط خلال شهر رمضان المبارك، يتيح للطلاب تكثيف تعلمهم واستغلال الأجواء الروحانية لختم القرآن أو حفظ أكبر قدر منه.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> برنامج مكثف طوال الشهر الكريم</li>
+          <li><i class="fas fa-check"></i> هدف ختمة القرآن لكل طالب</li>
+          <li><i class="fas fa-check"></i> بث مباشر للدروس والمحاضرات</li>
+          <li><i class="fas fa-check"></i> جوائز ومسابقات لتحفيز الطلاب</li>
+        </ul>
+        <a href="donate.html" class="btn btn-primary"><i class="fas fa-heart"></i> ادعم مشروع رمضان</a>
+      </div>
+      <div class="program-detail-img">
+        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=600&auto=format&fit=crop" alt="مشروع رمضان">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reports -->
+<section class="section" style="background:var(--off-white);" id="reports">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">التقارير السنوية</span>
+      <h2 class="section-title">نتائجنا وإنجازاتنا</h2>
+    </div>
+    <div class="report-cards">
+      <div class="report-card fade-in">
+        <i class="fas fa-file-pdf"></i>
+        <h3>التقرير السنوي 2023</h3>
+        <p style="font-size:0.82rem; color:var(--gray);">نتائج وإنجازات الجمعية خلال عام 2023م</p>
+        <a href="#" class="btn btn-outline"><i class="fas fa-download"></i> تحميل التقرير</a>
+      </div>
+      <div class="report-card fade-in fade-in-delay-1">
+        <i class="fas fa-file-pdf"></i>
+        <h3>التقرير السنوي 2024</h3>
+        <p style="font-size:0.82rem; color:var(--gray);">نتائج وإنجازات الجمعية خلال عام 2024م</p>
+        <a href="#" class="btn btn-outline"><i class="fas fa-download"></i> تحميل التقرير</a>
+      </div>
+      <div class="report-card fade-in fade-in-delay-2">
+        <i class="fas fa-file-pdf"></i>
+        <h3>تقرير رمضان 1447هـ</h3>
+        <p style="font-size:0.82rem; color:var(--gray);">التقرير الختامي لمشروع رمضان القرآني</p>
+        <a href="#" class="btn btn-outline"><i class="fas fa-download"></i> تحميل التقرير</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="مقارئ البيان">
+        <div class="footer-brand-name">مقارئ البيان</div>
+        <p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية.</p>
+        <div class="footer-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">عن الجمعية</a></li><li><a href="programs.html">البرامج</a></li><li><a href="governance.html">الحوكمة</a></li><li><a href="news.html">الأخبار</a></li><li><a href="donate.html">تبرع الآن</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div>
+      <div class="footer-col"><h4>البرامج</h4><ul class="footer-links"><li><a href="#online">التعليم عن بُعد</a></li><li><a href="#inperson">الحلقات الحضورية</a></li><li><a href="#ramadan">مشروع رمضان</a></li><li><a href="#reports">التقارير السنوية</a></li></ul></div>
+      <div class="footer-col"><h4>الحسابات البنكية</h4><div class="footer-bank"><label>بنك الراجحي</label><span>SA12 8000 0123 4567 8901 2345</span></div><div class="footer-bank"><label>البنك الأهلي</label><span>SA98 1000 0234 5678 9012 3456</span></div><div style="margin-top:14px;"><a href="donate.html" class="btn btn-gold" style="padding:10px 20px; font-size:0.85rem; width:100%; justify-content:center;"><i class="fas fa-heart"></i> تبرع الآن</a></div></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 جمعية مقارئ البيان. جميع الحقوق محفوظة.</span><span><a href="governance.html">الحوكمة والشفافية</a></span></div></div>
+</footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/script.js"></script>`n<script src="js/enhancements.js"></script>`n</body>
+</html>
+

@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة التطوع - مقارئ البيان</title>
+  <link rel="stylesheet" href="css/style.css">`n  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    .opportunities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .opportunity-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); }
+    .opportunity-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .opportunity-header { background: linear-gradient(135deg, var(--primary), var(--primary-light)); padding: 24px; display: flex; align-items: center; gap: 14px; }
+    .opportunity-header .opp-icon { width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--gold-light); flex-shrink: 0; }
+    .opportunity-header h3 { color: white; font-size: 1rem; }
+    .opportunity-header span { color: rgba(255,255,255,0.7); font-size: 0.78rem; }
+    .opportunity-body { padding: 20px; }
+    .opportunity-body p { font-size: 0.88rem; color: var(--gray); margin-bottom: 14px; line-height: 1.7; }
+    .opp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .opp-tag { background: rgba(26,92,58,0.08); color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .step-card { text-align: center; padding: 28px 20px; }
+    .step-num { width: 56px; height: 56px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; margin: 0 auto 16px; }
+    .step-card h4 { font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .step-card p { font-size: 0.83rem; color: var(--gray); }
+    @media (max-width:900px) { .opportunities-grid { grid-template-columns: 1fr 1fr; } .steps-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width:600px) { .opportunities-grid, .steps-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner"><div class="topbar-left"><a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a></div><div class="topbar-right"><div class="topbar-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div><div class="lang-switcher"><button data-lang="ar" class="active">عربي</button><button data-lang="en">EN</button></div>`n      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button></div></div></div>
+<nav class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="navbar-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="brand-text"><span class="brand-name">مقارئ البيان</span><span class="brand-sub">Maqari Al-Bayan</span></div></a>
+  <ul class="nav-menu" id="navMenu"><li><a href="index.html" class="nav-link">الرئيسية</a></li><li><a href="about.html" class="nav-link">عن الجمعية</a></li><li><a href="programs.html" class="nav-link">البرامج</a></li><li><a href="governance.html" class="nav-link">الحوكمة</a></li><li><a href="volunteer.html" class="nav-link active">التطوع</a></li><li><a href="news.html" class="nav-link">المركز الإعلامي</a></li><li><a href="contact.html" class="nav-link">اتصل بنا</a></li></ul>
+  <div class="nav-actions"><a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a><button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="page-header"><div class="container page-header-content"><h1>بوابة التطوع</h1><nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>بوابة التطوع</span></nav></div></div>
+
+<!-- Steps -->
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">كيف تتطوع؟</span><h2 class="section-title">خطوات الانضمام إلى فريق التطوع</h2></div>
+    <div class="steps-grid">
+      <div class="step-card fade-in"><div class="step-num">1</div><h4>سجِّل معلوماتك</h4><p>املأ نموذج التطوع أدناه ببياناتك الشخصية ومجال تطوعك المفضل.</p></div>
+      <div class="step-card fade-in fade-in-delay-1"><div class="step-num">2</div><h4>المراجعة والقبول</h4><p>يراجع فريقنا طلبك ويتواصل معك خلال 3-5 أيام عمل.</p></div>
+      <div class="step-card fade-in fade-in-delay-2"><div class="step-num">3</div><h4>التدريب التأهيلي</h4><p>تخضع لبرنامج تدريبي مجاني لإعدادك للعمل التطوعي.</p></div>
+      <div class="step-card fade-in fade-in-delay-3"><div class="step-num">4</div><h4>ابدأ رحلتك!</h4><p>انضم رسميًا لفريقنا واحصل على شارة المتطوع وشهادة التطوع.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Opportunities -->
+<section class="section" id="opportunities">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">فرص التطوع</span><h2 class="section-title">اختر مجال تطوعك</h2></div>
+    <div class="opportunities-grid">
+      <div class="opportunity-card fade-in">
+        <div class="opportunity-header"><div class="opp-icon"><i class="fas fa-book-open"></i></div><div><h3>تعليم القرآن</h3><span>عن بُعد وحضوري</span></div></div>
+        <div class="opportunity-body"><p>تعليم القرآن الكريم تلاوةً وتجويدًا وحفظًا للطلاب من مختلف الجنسيات عبر الإنترنت أو حضوريًا.</p><div class="opp-tags"><span class="opp-tag">حفظ القرآن</span><span class="opp-tag">التجويد</span><span class="opp-tag">أونلاين</span></div><a href="#apply" class="btn btn-primary" style="font-size:0.82rem; padding:9px 18px;">سجِّل الآن</a></div>
+      </div>
+      <div class="opportunity-card fade-in fade-in-delay-1">
+        <div class="opportunity-header" style="background:linear-gradient(135deg,#7c3aed,#9f67fa);"><div class="opp-icon"><i class="fas fa-language"></i></div><div><h3>الترجمة</h3><span>متعدد اللغات</span></div></div>
+        <div class="opportunity-body"><p>ترجمة المحتوى التعليمي والمواد القرآنية إلى لغات متعددة لتيسير وصول الطلاب.</p><div class="opp-tags"><span class="opp-tag">إنجليزي</span><span class="opp-tag">فرنسي</span><span class="opp-tag">أردو</span><span class="opp-tag">وأكثر</span></div><a href="#apply" class="btn btn-primary" style="font-size:0.82rem; padding:9px 18px;">سجِّل الآن</a></div>
+      </div>
+      <div class="opportunity-card fade-in fade-in-delay-2">
+        <div class="opportunity-header" style="background:linear-gradient(135deg,#c9a84c,#a88530);"><div class="opp-icon"><i class="fas fa-paint-brush"></i></div><div><h3>التصميم والإعلام</h3><span>إبداع لخدمة القرآن</span></div></div>
+        <div class="opportunity-body"><p>تصميم المحتوى البصري والتسويقي ومتابعة حسابات التواصل الاجتماعي للجمعية.</p><div class="opp-tags"><span class="opp-tag">تصميم</span><span class="opp-tag">سوشيال ميديا</span><span class="opp-tag">فيديو</span></div><a href="#apply" class="btn btn-primary" style="font-size:0.82rem; padding:9px 18px;">سجِّل الآن</a></div>
+      </div>
+      <div class="opportunity-card fade-in">
+        <div class="opportunity-header" style="background:linear-gradient(135deg,#0891b2,#06b6d4);"><div class="opp-icon"><i class="fas fa-hands-helping"></i></div><div><h3>جمع التبرعات</h3><span>لدعم مسيرة القرآن</span></div></div>
+        <div class="opportunity-body"><p>المساهمة في حملات جمع التبرعات والتواصل مع المتبرعين المحتملين لدعم برامج الجمعية.</p><div class="opp-tags"><span class="opp-tag">حملات</span><span class="opp-tag">تواصل</span></div><a href="#apply" class="btn btn-primary" style="font-size:0.82rem; padding:9px 18px;">سجِّل الآن</a></div>
+      </div>
+      <div class="opportunity-card fade-in fade-in-delay-1">
+        <div class="opportunity-header" style="background:linear-gradient(135deg,#059669,#10b981);"><div class="opp-icon"><i class="fas fa-laptop-code"></i></div><div><h3>التقنية والبرمجة</h3><span>دعم رقمي</span></div></div>
+        <div class="opportunity-body"><p>دعم الفريق التقني في تطوير المنصات الإلكترونية وتطبيقات التعليم عن بُعد.</p><div class="opp-tags"><span class="opp-tag">برمجة</span><span class="opp-tag">مواقع</span><span class="opp-tag">تطبيقات</span></div><a href="#apply" class="btn btn-primary" style="font-size:0.82rem; padding:9px 18px;">سجِّل الآن</a></div>
+      </div>
+      <div class="opportunity-card fade-in fade-in-delay-2">
+        <div class="opportunity-header" style="background:linear-gradient(135deg,#dc2626,#ef4444);"><div class="opp-icon"><i class="fas fa-user-graduate"></i></div><div><h3>إدارة الطلاب</h3><span>خدمة المستفيدين</span></div></div>
+        <div class="opportunity-body"><p>المساعدة في تسجيل الطلاب ومتابعة تقدمهم والإجابة على استفساراتهم.</p><div class="opp-tags"><span class="opp-tag">إداري</span><span class="opp-tag">خدمة عملاء</span></div><a href="#apply" class="btn btn-primary" style="font-size:0.82rem; padding:9px 18px;">سجِّل الآن</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Application Form -->
+<section class="section" style="background:var(--off-white);" id="apply">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">سجِّل الآن</span><h2 class="section-title">نموذج طلب التطوع</h2><p class="section-subtitle">انضم إلى أكثر من 500 متطوع من حول العالم في رسالة نشر القرآن</p></div>
+    <div class="volunteer-grid">
+      <div class="volunteer-form-card fade-in">
+        <h3>بيانات المتطوع</h3>
+        <form class="vol-form" novalidate>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group"><label>الاسم الأول *</label><input type="text" placeholder="الاسم الأول" required></div>
+            <div class="form-group"><label>اسم العائلة *</label><input type="text" placeholder="اسم العائلة" required></div>
+          </div>
+          <div class="form-group"><label>البريد الإلكتروني *</label><input type="email" placeholder="example@email.com" required></div>
+          <div class="form-group"><label>رقم الجوال (مع كود الدولة) *</label><input type="tel" placeholder="+966 5X XXX XXXX" required></div>
+          <div class="form-group"><label>الجنسية / الدولة *</label><input type="text" placeholder="مثال: السعودية، مصر، إندونيسيا..." required></div>
+          <div class="form-group"><label>اللغات التي تُتقنها *</label><input type="text" placeholder="مثال: العربية، الإنجليزية، الأردية..." required></div>
+          <div class="form-group"><label>مجال التطوع المفضل *</label>
+            <select required>
+              <option value="">-- اختر المجال --</option>
+              <option>تعليم القرآن الكريم (عن بُعد)</option>
+              <option>تعليم القرآن الكريم (حضوري)</option>
+              <option>الترجمة والتعريب</option>
+              <option>التصميم ووسائل التواصل</option>
+              <option>جمع التبرعات</option>
+              <option>التقنية والبرمجة</option>
+              <option>إدارة الطلاب</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+          <div class="form-group"><label>الساعات المتاحة أسبوعيًا</label>
+            <select>
+              <option>أقل من 5 ساعات</option>
+              <option>5-10 ساعات</option>
+              <option>10-20 ساعة</option>
+              <option>أكثر من 20 ساعة</option>
+            </select>
+          </div>
+          <div class="form-group"><label>أخبرنا عن نفسك ودوافعك للتطوع</label><textarea placeholder="لماذا تريد التطوع مع مقارئ البيان؟" required></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:1rem;">
+            <i class="fas fa-paper-plane"></i> إرسال طلب التطوع
+          </button>
+        </form>
+      </div>
+      <div class="vol-benefits fade-in fade-in-delay-1">
+        <div class="section-header" style="text-align:right; margin-bottom:28px;"><span class="section-tag">مزايا التطوع</span><h2 class="section-title" style="font-size:1.5rem;">لماذا تتطوع معنا؟</h2></div>
+        <div class="vol-benefit"><div class="vol-benefit-icon"><i class="fas fa-certificate"></i></div><div class="vol-benefit-text"><h4>شهادة تطوع معتمدة</h4><p>شهادة رسمية معتمدة من الجمعية قابلة للتوثيق والتوظيف.</p></div></div>
+        <div class="vol-benefit"><div class="vol-benefit-icon" style="background:linear-gradient(135deg,#7c3aed,#9f67fa);"><i class="fas fa-graduation-cap"></i></div><div class="vol-benefit-text"><h4>تدريب مجاني متخصص</h4><p>دورات مجانية في التعليم القرآني وأساليب التدريس الحديثة.</p></div></div>
+        <div class="vol-benefit"><div class="vol-benefit-icon" style="background:linear-gradient(135deg,#0891b2,#06b6d4);"><i class="fas fa-globe"></i></div><div class="vol-benefit-text"><h4>مجتمع عالمي</h4><p>تعرّف على متطوعين من أكثر من 50 دولة حول العالم.</p></div></div>
+        <div class="vol-benefit"><div class="vol-benefit-icon" style="background:linear-gradient(135deg,#c9a84c,#a88530);"><i class="fas fa-mosque"></i></div><div class="vol-benefit-text"><h4>أجر جارٍ ومتجدد</h4><p>كل من تعلَّم القرآن بجهدك فأجره جارٍ في صحيفتك.</p></div></div>
+        <div class="vol-benefit"><div class="vol-benefit-icon" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-trophy"></i></div><div class="vol-benefit-text"><h4>تقدير وجوائز</h4><p>نكرّم متطوعينا المتميزين بجوائز وشهادات تقدير سنوية.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="footer-brand-name">مقارئ البيان</div><p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية.</p><div class="footer-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div><div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">عن الجمعية</a></li><li><a href="programs.html">البرامج</a></li><li><a href="news.html">الأخبار</a></li><li><a href="donate.html">تبرع الآن</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div><div class="footer-col"><h4>التطوع</h4><ul class="footer-links"><li><a href="#apply">طلب تطوع</a></li><li><a href="#opportunities">فرص التطوع</a></li><li><a href="governance.html">دليل المتطوع</a></li></ul></div><div class="footer-col"><h4>الحسابات البنكية</h4><div class="footer-bank"><label>بنك الراجحي</label><span>SA12 8000 0123 4567 8901 2345</span></div><div style="margin-top:14px;"><a href="donate.html" class="btn btn-gold" style="padding:10px 20px; font-size:0.85rem; width:100%; justify-content:center;"><i class="fas fa-heart"></i> تبرع الآن</a></div></div></div></div><div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 جمعية مقارئ البيان. جميع الحقوق محفوظة.</span></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/script.js"></script>`n<script src="js/enhancements.js"></script>`n</body>
+</html>
+

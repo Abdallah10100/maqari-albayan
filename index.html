@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مقارئ البيان لتعليم القرآن للناطقين بغير العربية</title>
+  <meta name="description" content="جمعية مقارئ البيان لتعليم القرآن الكريم للناطقين بغير العربية، جمعية خيرية سعودية معتمدة تسعى لنشر كتاب الله في أرجاء العالم.">
+  <meta property="og:title" content="مقارئ البيان لتعليم القرآن">
+  <meta property="og:description" content="جمعية خيرية سعودية معتمدة لتعليم القرآن الكريم للناطقين بغير العربية">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#047857">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div id="progress-bar"></div>
+
+<!-- ===== STICKY DONATE BAR ===== -->
+<div class="sticky-donate-bar" id="stickyDonateBar">
+  <p>
+    <i class="fas fa-heart" style="color:var(--gold-light);"></i>
+    <span>تبرعات اليوم: </span>
+    <span class="live-counter live-amount">48,750 ريال</span>
+    <span class="live-dot" style="margin:0 4px;"></span>
+    <span style="opacity:0.7; font-size:0.78rem;">ساهم معنا في نشر القرآن</span>
+  </p>
+  <a href="donate.html" class="btn-sticky-donate"><i class="fas fa-heart"></i> تبرع الآن</a>
+  <button class="close-bar" aria-label="إغلاق">✕</button>
+</div>
+
+<!-- ===== WELCOME POPUP ===== -->
+<div class="welcome-overlay hidden" id="welcomeOverlay">
+  <div class="welcome-modal">
+    <button class="welcome-close" aria-label="إغلاق">✕</button>
+    <div class="welcome-header">
+      <span class="welcome-emoji">📖</span>
+      <h2>مرحباً بك في مقارئ البيان</h2>
+      <p>ساهم في نشر القرآن الكريم لملايين المسلمين حول العالم</p>
+    </div>
+    <div class="welcome-body">
+      <p style="font-size:0.88rem; color:var(--gray); margin-bottom:14px;">اختر مبلغ تبرعك:</p>
+      <div class="welcome-amounts">
+        <button class="welcome-amount"><strong>50</strong><span>ريال</span></button>
+        <button class="welcome-amount active"><strong>100</strong><span>ريال</span></button>
+        <button class="welcome-amount"><strong>250</strong><span>ريال</span></button>
+        <button class="welcome-amount"><strong>500</strong><span>ريال</span></button>
+        <button class="welcome-amount"><strong>1,000</strong><span>ريال</span></button>
+        <button class="welcome-amount"><strong>أخرى</strong><span>مبلغ</span></button>
+      </div>
+      <a href="donate.html" class="btn btn-primary welcome-donate-btn" style="width:100%; justify-content:center; font-size:1rem; padding:14px; margin-top:6px;">
+        <i class="fas fa-heart"></i> تبرع الآن
+      </a>
+      <span class="welcome-skip">تخطي، أريد تصفح الموقع</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close-btn" id="searchCloseBtn" aria-label="إغلاق">✕</button>
+  <div class="search-box">
+    <h3>ابحث في الموقع <kbd style="font-size:0.7rem; background:rgba(0,0,0,0.08); padding:2px 6px; border-radius:4px;">Ctrl+K</kbd></h3>
+    <div class="search-input-wrap">
+      <input type="search" id="searchInput" placeholder="ابحث عن: برامج، تبرع، تطوع، أخبار..." autocomplete="off">
+      <button class="btn btn-primary" style="padding:10px 16px; flex-shrink:0;"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ===== WHATSAPP BUBBLE ===== -->
+<div class="whatsapp-bubble" id="whatsappBubble">
+  <span class="whatsapp-tooltip">💬 تواصل معنا مباشرةً</span>
+  <a href="https://wa.me/966563435000" target="_blank" class="whatsapp-btn" aria-label="واتساب">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a>
+      <a href="mailto:info@maqari-albayan.org.sa"><i class="fas fa-envelope"></i> info@maqari-albayan.org.sa</a>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-social">
+        <a href="#" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="Snapchat"><i class="fab fa-snapchat"></i></a>
+      </div>
+      <div class="lang-switcher">
+        <button data-lang="ar" class="active">عربي</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button>
+      <div class="live-donation-display" title="إجمالي تبرعات اليوم">
+        <span class="live-dot"></span>
+        <span class="live-amount">48,750 ريال</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="images/logo.png" alt="مقارئ البيان">
+      <div class="brand-text">
+        <span class="brand-name">مقارئ البيان</span>
+        <span class="brand-sub">Maqari Al-Bayan</span>
+      </div>
+    </a>
+
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link active">الرئيسية</a></li>
+      
+      <li class="nav-item">
+        <a href="about.html" class="nav-link">عن الجمعية <i class="fas fa-chevron-down arrow"></i></a>
+        <div class="dropdown">
+          <a href="about.html#history"><i class="fas fa-landmark"></i> النشأة والتأسيس</a>
+          <a href="about.html#vision"><i class="fas fa-eye"></i> الرؤية والرسالة</a>
+          <a href="about.html#goals"><i class="fas fa-bullseye"></i> أهداف الجمعية</a>
+          <a href="about.html#values"><i class="fas fa-star"></i> قيمنا</a>
+          <a href="about.html#board"><i class="fas fa-users"></i> مجلس الإدارة</a>
+          <a href="about.html#structure"><i class="fas fa-sitemap"></i> الهيكل التنظيمي</a>
+          <a href="about.html#ceo"><i class="fas fa-user-tie"></i> الرئيس التنفيذي</a>
+          <a href="about.html#team"><i class="fas fa-user-friends"></i> فريق العمل</a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="programs.html" class="nav-link">البرامج والمشاريع <i class="fas fa-chevron-down arrow"></i></a>
+        <div class="dropdown">
+          <a href="programs.html#online"><i class="fas fa-laptop"></i> التعليم عن بُعد</a>
+          <a href="programs.html#inperson"><i class="fas fa-school"></i> الحلقات الحضورية</a>
+          <a href="programs.html#ramadan"><i class="fas fa-moon"></i> مشروع رمضان</a>
+          <a href="programs.html#reports"><i class="fas fa-file-alt"></i> التقارير السنوية</a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="governance.html" class="nav-link">الحوكمة <i class="fas fa-chevron-down arrow"></i></a>
+        <div class="dropdown">
+          <a href="governance.html#guides"><i class="fas fa-book"></i> أدلة الحوكمة</a>
+          <a href="governance.html#policies"><i class="fas fa-scroll"></i> اللوائح والسياسات</a>
+          <a href="governance.html#financial"><i class="fas fa-chart-bar"></i> القوائم المالية</a>
+          <a href="governance.html#assembly"><i class="fas fa-gavel"></i> الجمعية العمومية</a>
+          <a href="governance.html#disclosures"><i class="fas fa-eye"></i> الإفصاحات</a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="volunteer.html" class="nav-link">التطوع <i class="fas fa-chevron-down arrow"></i></a>
+        <div class="dropdown">
+          <a href="volunteer.html#apply"><i class="fas fa-hand-holding-heart"></i> طلب تطوع</a>
+          <a href="volunteer.html#guide"><i class="fas fa-book-open"></i> دليل المتطوع</a>
+          <a href="volunteer.html#opportunities"><i class="fas fa-search"></i> فرص التطوع</a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="news.html" class="nav-link">المركز الإعلامي <i class="fas fa-chevron-down arrow"></i></a>
+        <div class="dropdown">
+          <a href="news.html"><i class="fas fa-newspaper"></i> الأخبار</a>
+          <a href="news.html#initiatives"><i class="fas fa-lightbulb"></i> المبادرات</a>
+          <a href="gallery.html"><i class="fas fa-images"></i> مكتبة الصور</a>
+          <a href="gallery.html#videos"><i class="fas fa-video"></i> مكتبة الفيديو</a>
+          <a href="news.html#partners"><i class="fas fa-handshake"></i> شركاء النجاح</a>
+          <a href="news.html#testimonials"><i class="fas fa-quote-right"></i> التزكيات</a>
+        </div>
+      </li>
+
+      <li class="nav-item"><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-search-nav" aria-label="بحث"><i class="fas fa-search"></i></button>
+      <a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a>
+      <button class="nav-toggle" id="navToggle" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&auto=format&fit=crop" alt="تعليم القرآن">
+  </div>
+  
+  <div class="container" style="position:relative; z-index:3;">
+    <div class="hero-content">
+      <div class="hero-badge fade-in">
+        <i class="fas fa-mosque"></i>
+        <span data-translate="hero_badge">جمعية خيرية معتمدة • المملكة العربية السعودية</span>
+      </div>
+      <h1 class="hero-title fade-in fade-in-delay-1">
+        <span data-translate="hero_title">مقارئ البيان</span><br>
+        <span data-translate="hero_subtitle" style="font-size:0.65em; opacity:0.9;">لتعليم القرآن للناطقين بغير العربية</span>
+      </h1>
+      <p class="hero-text fade-in fade-in-delay-2" data-translate="hero_text">
+        نُيسِّر تعلم كتاب الله لأبناء العالم بلغاتهم المتعددة، عبر برامج تعليمية متكاملة ومعلمين متخصصين في تحفيظ القرآن الكريم وتجويده.
+      </p>
+      <div class="hero-actions fade-in fade-in-delay-3">
+        <a href="donate.html" class="btn btn-gold">
+          <i class="fas fa-heart"></i>
+          <span data-translate="donate_btn">تبرع الآن</span>
+        </a>
+        <a href="about.html" class="btn btn-outline-white">
+          <span data-translate="learn_more">اعرف المزيد</span>
+          <i class="fas fa-arrow-left"></i>
+        </a>
+      </div>
+
+      <div class="hero-stats fade-in fade-in-delay-4">
+        <div class="hero-stat">
+          <span class="hero-stat-num">+15,000</span>
+          <span class="hero-stat-label">طالب مستفيد</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">+52</span>
+          <span class="hero-stat-label">دولة حول العالم</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">+320</span>
+          <span class="hero-stat-label">معلم متخصص</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">+800</span>
+          <span class="hero-stat-label">حلقة قرآنية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-quran">📖</div>
+</section>
+
+<!-- ===== QURAN VERSE ROTATOR ===== -->
+<section class="verse-section islamic-pattern">
+  <div class="container">
+    <div class="verse-content">
+      <p class="verse-arabic" id="verseArabic">﴿ إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ ﴾</p>
+      <p class="verse-ref" id="verseRef">سورة الحجر: 9</p>
+      <div class="verse-dots">
+        <button class="verse-dot active" aria-label="الآية 1"></button>
+        <button class="verse-dot" aria-label="الآية 2"></button>
+        <button class="verse-dot" aria-label="الآية 3"></button>
+        <button class="verse-dot" aria-label="الآية 4"></button>
+        <button class="verse-dot" aria-label="الآية 5"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS SECTION ===== -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+        <span class="stat-num counter" data-target="15000" data-suffix="+">0</span>
+        <span class="stat-label">طالب مستفيد / Benefited Students</span>
+      </div>
+      <div class="stat-card fade-in fade-in-delay-1">
+        <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <span class="stat-num counter" data-target="320" data-suffix="+">0</span>
+        <span class="stat-label">معلم ومعلمة / Teachers</span>
+      </div>
+      <div class="stat-card fade-in fade-in-delay-2">
+        <div class="stat-icon"><i class="fas fa-globe-asia"></i></div>
+        <span class="stat-num counter" data-target="52" data-suffix="+">0</span>
+        <span class="stat-label">دولة حول العالم / Countries</span>
+      </div>
+      <div class="stat-card fade-in fade-in-delay-3">
+        <div class="stat-icon"><i class="fas fa-book-quran"></i></div>
+        <span class="stat-num counter" data-target="800" data-suffix="+">0</span>
+        <span class="stat-label">حلقة قرآنية / Quran Circles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section class="about-section section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=700&auto=format&fit=crop" alt="عن جمعية مقارئ البيان" class="about-img-main">
+        <div class="about-badge-float">
+          <div class="badge-icon"><i class="fas fa-award"></i></div>
+          <div class="badge-text">
+            <strong>2015</strong>
+            <span>سنة التأسيس / Est.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content fade-in fade-in-delay-1">
+        <div class="section-header">
+          <span class="section-tag">عن الجمعية</span>
+          <h2 class="section-title">نحمل رسالة إيصال القرآن لكل أنحاء العالم</h2>
+        </div>
+        <p class="about-text">
+          جمعية <strong>مقارئ البيان</strong> جمعية خيرية أهلية غير ربحية، مُرخَّصة من وزارة الموارد البشرية والتنمية الاجتماعية بالمملكة العربية السعودية، متخصصة في تعليم القرآن الكريم تلاوةً وتجويدًا وحفظًا للناطقين بغير اللغة العربية.
+        </p>
+        <p class="about-text">
+          تسعى الجمعية إلى تيسير الوصول لكتاب الله لأبناء المسلمين في أرجاء العالم من خلال برامج تعليمية متكاملة تلائم احتياجات مختلف الجنسيات واللغات، وفق منهج علمي معتمد ومعلمين مؤهلين.
+        </p>
+
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="feature-icon"><i class="fas fa-laptop"></i></div>
+            <div class="feature-text">
+              <strong>تعليم رقمي متطور</strong>
+              <span>حصص مباشرة عبر الإنترنت</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon"><i class="fas fa-language"></i></div>
+            <div class="feature-text">
+              <strong>متعدد اللغات</strong>
+              <span>معلمون يتحدثون لغتك</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+            <div class="feature-text">
+              <strong>منهج معتمد</strong>
+              <span>شهادات معترف بها</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon"><i class="fas fa-users"></i></div>
+            <div class="feature-text">
+              <strong>مجتمع متكامل</strong>
+              <span>شبكة طلاب ومعلمين عالمية</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="about.html" class="btn btn-primary">
+            <i class="fas fa-info-circle"></i> تعرف علينا أكثر
+          </a>
+          <a href="contact.html" class="btn btn-outline">
+            <i class="fas fa-phone"></i> تواصل معنا
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAMS SECTION ===== -->
+<section class="programs-section section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">برامجنا</span>
+      <h2 class="section-title">البرامج والمشاريع التعليمية</h2>
+      <p class="section-subtitle">نقدم برامج تعليمية متنوعة تلبي احتياجات الطلاب في مختلف أنحاء العالم</p>
+    </div>
+
+    <div class="programs-grid">
+      <div class="program-card fade-in">
+        <div class="program-header">
+          <div class="program-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>التعليم عن بُعد</h3>
+          <span class="program-en">Online Learning Program</span>
+        </div>
+        <div class="program-body">
+          <p class="program-desc">برنامج تعليمي متكامل عبر الإنترنت يتيح للطلاب تلقى التعليم القرآني من منازلهم في جميع أنحاء العالم بمعلمين متخصصين.</p>
+          <div class="program-tags">
+            <span class="program-tag">تلاوة</span>
+            <span class="program-tag">تجويد</span>
+            <span class="program-tag">حفظ</span>
+            <span class="program-tag">أونلاين</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="program-card fade-in fade-in-delay-1">
+        <div class="program-header" style="background: linear-gradient(135deg, #7c3aed, #9f67fa);">
+          <div class="program-icon"><i class="fas fa-school"></i></div>
+          <h3>الحلقات الحضورية</h3>
+          <span class="program-en">In-Person Study Circles</span>
+        </div>
+        <div class="program-body">
+          <p class="program-desc">حلقات تحفيظ وتعليم قرآنية حضورية في المساجد والمراكز الإسلامية بالمملكة العربية السعودية وعدد من الدول.</p>
+          <div class="program-tags">
+            <span class="program-tag">مساجد</span>
+            <span class="program-tag">مراكز إسلامية</span>
+            <span class="program-tag">تفاعلي</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="program-card fade-in fade-in-delay-2">
+        <div class="program-header" style="background: linear-gradient(135deg, #c9a84c, #a88530);">
+          <div class="program-icon"><i class="fas fa-moon"></i></div>
+          <h3>مشروع رمضان القرآني</h3>
+          <span class="program-en">Ramadan Quran Project</span>
+        </div>
+        <div class="program-body">
+          <p class="program-desc">مشروع موسمي خاص بشهر رمضان المبارك لتكثيف تعليم القرآن وختمه للطلاب المسجلين من مختلف الجنسيات.</p>
+          <div class="program-tags">
+            <span class="program-tag">رمضان</span>
+            <span class="program-tag">ختمة قرآنية</span>
+            <span class="program-tag">مكثف</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="program-card fade-in fade-in-delay-1">
+        <div class="program-header" style="background: linear-gradient(135deg, #0891b2, #06b6d4);">
+          <div class="program-icon"><i class="fas fa-child"></i></div>
+          <h3>برنامج براعم القرآن</h3>
+          <span class="program-en">Young Quran Learners</span>
+        </div>
+        <div class="program-body">
+          <p class="program-desc">برنامج مخصص للأطفال من سن 5 سنوات يستخدم أساليب تعليمية مبتكرة ومرحة تناسب الصغار من غير الناطقين بالعربية.</p>
+          <div class="program-tags">
+            <span class="program-tag">أطفال</span>
+            <span class="program-tag">ألعاب تعليمية</span>
+            <span class="program-tag">صور وحركات</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="program-card fade-in fade-in-delay-2">
+        <div class="program-header" style="background: linear-gradient(135deg, #dc2626, #ef4444);">
+          <div class="program-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>تأهيل المعلمين</h3>
+          <span class="program-en">Teacher Training Program</span>
+        </div>
+        <div class="program-body">
+          <p class="program-desc">برنامج تأهيل وتدريب للمعلمين الراغبين في تعليم القرآن للناطقين بغير العربية مع شهادات معتمدة.</p>
+          <div class="program-tags">
+            <span class="program-tag">تدريب</span>
+            <span class="program-tag">شهادات</span>
+            <span class="program-tag">معتمد</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="program-card fade-in fade-in-delay-3">
+        <div class="program-header" style="background: linear-gradient(135deg, #059669, #10b981);">
+          <div class="program-icon"><i class="fas fa-mosque"></i></div>
+          <h3>برنامج ضيوف الرحمن</h3>
+          <span class="program-en">Hajj & Umrah Pilgrims</span>
+        </div>
+        <div class="program-body">
+          <p class="program-desc">برنامج مخصص لتعليم القرآن لضيوف الرحمن القادمين للحج والعمرة خلال فترة وجودهم في المملكة.</p>
+          <div class="program-tags">
+            <span class="program-tag">الحج</span>
+            <span class="program-tag">العمرة</span>
+            <span class="program-tag">الحرمين</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+      <a href="programs.html" class="btn btn-primary">
+        <i class="fas fa-th-large"></i> عرض جميع البرامج
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWS SECTION ===== -->
+<section class="news-section section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">المركز الإعلامي</span>
+      <h2 class="section-title">آخر الأخبار والمستجدات</h2>
+      <p class="section-subtitle">تابع أحدث أخبار الجمعية ومبادراتها وفعالياتها</p>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card featured fade-in">
+        <div class="news-card-img">
+          <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=700&auto=format&fit=crop" alt="خبر رئيسي">
+          <span class="news-cat">أخبار</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-date"><i class="far fa-calendar"></i> 12 مايو 2026</div>
+          <h3>إطلاق برنامج التعليم عن بُعد الجديد بـ 15 لغة عالمية</h3>
+          <p style="font-size:0.88rem; color:var(--gray); margin-bottom:12px;">أعلنت جمعية مقارئ البيان عن إطلاق نسخة محدثة من برنامج التعليم عن بُعد تشمل 15 لغة عالمية جديدة...</p>
+          <a href="news.html" class="news-read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+
+      <div class="news-card fade-in fade-in-delay-1">
+        <div class="news-card-img">
+          <img src="https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?w=400&auto=format&fit=crop" alt="خبر">
+          <span class="news-cat">مبادرة</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-date"><i class="far fa-calendar"></i> 5 مايو 2026</div>
+          <h3>توقيع شراكة مع مركز الملك عبدالعزيز للحوار الوطني</h3>
+          <a href="news.html" class="news-read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+
+      <div class="news-card fade-in fade-in-delay-2">
+        <div class="news-card-img">
+          <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&auto=format&fit=crop" alt="خبر">
+          <span class="news-cat">تقرير</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-date"><i class="far fa-calendar"></i> 28 أبريل 2026</div>
+          <h3>التقرير الختامي لمشروع رمضان 1447هـ - نتائج استثنائية</h3>
+          <a href="news.html" class="news-read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+      <a href="news.html" class="btn btn-outline">
+        <i class="fas fa-newspaper"></i> جميع الأخبار
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY PREVIEW ===== -->
+<section class="gallery-section section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">معرض الصور</span>
+      <h2 class="section-title">لحظات من رحلة التعليم القرآني</h2>
+    </div>
+
+    <div class="gallery-grid fade-in">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=700&auto=format&fit=crop" alt="حلقة تعليم">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=400&auto=format&fit=crop" alt="قرآن كريم">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=400&auto=format&fit=crop" alt="طلاب">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?w=400&auto=format&fit=crop" alt="تعليم">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&auto=format&fit=crop" alt="مجتمع">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:36px;">
+      <a href="gallery.html" class="btn btn-primary">
+        <i class="fas fa-images"></i> عرض كامل مكتبة الصور
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DONATE SECTION ===== -->
+<section class="donate-section" id="donate">
+  <div class="container">
+    <div class="donate-inner">
+      <span class="section-tag">ساهم في نشر القرآن</span>
+      <h2 class="section-title">تبرعك يُعلِّم القرآن حول العالم</h2>
+      <p class="section-subtitle">بتبرعك تُشارك في إيصال نور القرآن الكريم لملايين المسلمين في أرجاء المعمورة</p>
+
+      <div class="donate-amounts">
+        <button class="donate-amount" data-amount="50">50 ريال</button>
+        <button class="donate-amount active" data-amount="100">100 ريال</button>
+        <button class="donate-amount" data-amount="250">250 ريال</button>
+        <button class="donate-amount" data-amount="500">500 ريال</button>
+        <button class="donate-amount" data-amount="1000">1,000 ريال</button>
+      </div>
+
+      <div class="donate-custom">
+        <input type="number" placeholder="أدخل مبلغاً آخر..." value="100" min="1">
+        <button><i class="fas fa-heart"></i> تبرع الآن</button>
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:30px;">
+        <a href="donate.html" class="btn btn-gold">
+          <i class="fas fa-credit-card"></i> الدفع الإلكتروني
+        </a>
+        <a href="donate.html#zakat" class="btn btn-outline-white">
+          <i class="fas fa-hand-holding-usd"></i> الزكاة والصدقات
+        </a>
+      </div>
+
+      <p style="color:rgba(255,255,255,0.6); font-size:0.82rem; margin-bottom:24px;">أو التحويل البنكي المباشر إلى أحد الحسابات التالية:</p>
+
+      <div class="bank-accounts">
+        <div class="bank-card">
+          <span class="bank-name">بنك الراجحي</span>
+          <span class="bank-iban">SA12 8000 0123 4567 8901 2345</span>
+        </div>
+        <div class="bank-card">
+          <span class="bank-name">البنك الأهلي السعودي</span>
+          <span class="bank-iban">SA98 1000 0234 5678 9012 3456</span>
+        </div>
+        <div class="bank-card">
+          <span class="bank-name">بنك الإنماء</span>
+          <span class="bank-iban">SA45 0500 0345 6789 0123 4567</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS SECTION ===== -->
+<section class="partners-section">
+  <div class="container">
+    <div class="section-header fade-in" style="margin-bottom:36px;">
+      <span class="section-tag">شركاء النجاح</span>
+      <h2 class="section-title">شركاؤنا في رسالة نشر القرآن</h2>
+    </div>
+    <div class="partners-track-wrap">
+      <div class="partners-track" id="partnersTrack">
+        <div class="partner-logo">رابطة العالم الإسلامي</div>
+        <div class="partner-logo">وزارة الشؤون الإسلامية</div>
+        <div class="partner-logo">مجمع الملك فهد</div>
+        <div class="partner-logo">هيئة الهلال الأحمر</div>
+        <div class="partner-logo">مركز الملك عبدالعزيز</div>
+        <div class="partner-logo">صندوق الوقف الإسلامي</div>
+        <div class="partner-logo">الندوة العالمية للشباب</div>
+        <div class="partner-logo">المنظمة الإسلامية للتربية</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOLUNTEER SECTION ===== -->
+<section class="volunteer-section section" id="volunteer">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">بوابة التطوع</span>
+      <h2 class="section-title">كن جزءاً من رسالة القرآن</h2>
+      <p class="section-subtitle">انضم إلى فريق المتطوعين في جمعية مقارئ البيان وشارك في نشر نور القرآن</p>
+    </div>
+
+    <div class="volunteer-grid">
+      <div class="vol-benefits fade-in">
+        <div class="vol-benefit">
+          <div class="vol-benefit-icon"><i class="fas fa-certificate"></i></div>
+          <div class="vol-benefit-text">
+            <h4>شهادات تطوع معتمدة</h4>
+            <p>احصل على شهادة تطوع رسمية معتمدة من الجمعية يمكن توثيقها لدى الجهات الرسمية.</p>
+          </div>
+        </div>
+        <div class="vol-benefit">
+          <div class="vol-benefit-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="vol-benefit-text">
+            <h4>تدريب مجاني متخصص</h4>
+            <p>دورات تدريبية مجانية في تعليم القرآن، التجويد، وأساليب التدريس الحديثة.</p>
+          </div>
+        </div>
+        <div class="vol-benefit">
+          <div class="vol-benefit-icon"><i class="fas fa-globe"></i></div>
+          <div class="vol-benefit-text">
+            <h4>تواصل مع مجتمع عالمي</h4>
+            <p>كن جزءاً من مجتمع متطوعين من أكثر من 50 دولة حول العالم.</p>
+          </div>
+        </div>
+        <div class="vol-benefit">
+          <div class="vol-benefit-icon"><i class="fas fa-heart"></i></div>
+          <div class="vol-benefit-text">
+            <h4>أجر دائم متجدد</h4>
+            <p>كل من تعلَّم القرآن بمساعدتك فأجره جارٍ في صحيفتك ما بقي يتلو كتاب الله.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="volunteer-form-card fade-in fade-in-delay-2">
+        <h3>سجِّل طلب تطوعك</h3>
+        <form class="vol-form" novalidate>
+          <div class="form-group">
+            <label>الاسم الكامل *</label>
+            <input type="text" placeholder="أدخل اسمك الكامل" required>
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني *</label>
+            <input type="email" placeholder="example@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>رقم الجوال *</label>
+            <input type="tel" placeholder="+966 5X XXX XXXX" required>
+          </div>
+          <div class="form-group">
+            <label>الجنسية / الدولة</label>
+            <input type="text" placeholder="مثال: السعودية، مصر، إندونيسيا...">
+          </div>
+          <div class="form-group">
+            <label>مجال التطوع المفضل</label>
+            <select>
+              <option value="">-- اختر المجال --</option>
+              <option>تعليم القرآن الكريم</option>
+              <option>الترجمة والتعريب</option>
+              <option>التصميم ووسائل التواصل</option>
+              <option>التطوع الإداري</option>
+              <option>جمع التبرعات</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+            <i class="fas fa-paper-plane"></i> إرسال الطلب
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="contact-section section" id="contact">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">اتصل بنا</span>
+      <h2 class="section-title">نسعد بتواصلكم</h2>
+      <p class="section-subtitle">فريقنا جاهز للإجابة على جميع استفساراتكم</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>معلومات التواصل</h3>
+        <p>تواصل معنا عبر أي من القنوات التالية وسيتم الرد عليك في أقرب وقت ممكن.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-item-text">
+            <label>العنوان</label>
+            <span>المملكة العربية السعودية، الرياض</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-item-text">
+            <label>هاتف</label>
+            <span dir="ltr">+966-56-343-5000</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-item-text">
+            <label>البريد الإلكتروني</label>
+            <span>info@maqari-albayan.org.sa</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div class="contact-item-text">
+            <label>ساعات العمل</label>
+            <span>الأحد - الخميس: 8:00 ص - 4:00 م</span>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;">
+          <p style="font-size:0.85rem; color:var(--gray); margin-bottom:12px;">تابعنا على وسائل التواصل الاجتماعي</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="#" class="btn btn-outline" style="padding:8px 16px; font-size:0.82rem;"><i class="fab fa-x-twitter"></i> تويتر</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 16px; font-size:0.82rem;"><i class="fab fa-instagram"></i> إنستقرام</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 16px; font-size:0.82rem;"><i class="fab fa-youtube"></i> يوتيوب</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card fade-in fade-in-delay-2">
+        <h3>أرسل رسالتك</h3>
+        <form class="contact-form" novalidate>
+          <div class="form-group">
+            <label>الاسم</label>
+            <input type="text" placeholder="الاسم الكامل" required>
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" placeholder="example@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>الموضوع</label>
+            <input type="text" placeholder="موضوع رسالتك">
+          </div>
+          <div class="form-group">
+            <label>الرسالة</label>
+            <textarea placeholder="اكتب رسالتك هنا..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+            <i class="fas fa-paper-plane"></i> إرسال الرسالة
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="مقارئ البيان">
+        <div class="footer-brand-name">مقارئ البيان</div>
+        <p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية، تعمل على نشر تعليم القرآن الكريم للناطقين بغير العربية حول العالم.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="تويتر"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="إنستقرام"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="سناب شات"><i class="fab fa-snapchat"></i></a>
+          <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">عن الجمعية</a></li>
+          <li><a href="programs.html">البرامج والمشاريع</a></li>
+          <li><a href="governance.html">الحوكمة</a></li>
+          <li><a href="news.html">الأخبار</a></li>
+          <li><a href="gallery.html">معرض الصور</a></li>
+          <li><a href="volunteer.html">التطوع</a></li>
+          <li><a href="donate.html">تبرع الآن</a></li>
+          <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>البرامج</h4>
+        <ul class="footer-links">
+          <li><a href="programs.html#online">التعليم عن بُعد</a></li>
+          <li><a href="programs.html#inperson">الحلقات الحضورية</a></li>
+          <li><a href="programs.html#ramadan">مشروع رمضان</a></li>
+          <li><a href="programs.html#kids">براعم القرآن</a></li>
+          <li><a href="programs.html#teachers">تأهيل المعلمين</a></li>
+          <li><a href="programs.html#pilgrims">ضيوف الرحمن</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>الحسابات البنكية</h4>
+        <div class="footer-bank">
+          <label>بنك الراجحي</label>
+          <span>SA12 8000 0123 4567 8901 2345</span>
+        </div>
+        <div class="footer-bank">
+          <label>البنك الأهلي السعودي</label>
+          <span>SA98 1000 0234 5678 9012 3456</span>
+        </div>
+        <div class="footer-bank">
+          <label>بنك الإنماء</label>
+          <span>SA45 0500 0345 6789 0123 4567</span>
+        </div>
+        <div style="margin-top:18px;">
+          <a href="donate.html" class="btn btn-gold" style="padding:10px 20px; font-size:0.85rem; width:100%; justify-content:center;">
+            <i class="fas fa-heart"></i> تبرع الآن
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© 2026 جمعية مقارئ البيان لتعليم القرآن. جميع الحقوق محفوظة.</span>
+      <span>جمعية خيرية مرخصة | <a href="governance.html">الحوكمة والشفافية</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTop" aria-label="العودة للأعلى">
+  <i class="fas fa-chevron-up"></i>
+</button>
+<script src="js/script.js"></script>
+<script src="js/enhancements.js"></script>
+</body>
+</html>
+
+<script src="js/script.js"></script>
+</body>
+</html>

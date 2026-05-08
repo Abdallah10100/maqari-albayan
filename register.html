@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل طالب - مقارئ البيان</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="topbar"><div class="container topbar-inner">
+  <div class="topbar-left"><a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a></div>
+  <div class="topbar-right">
+    <div class="topbar-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div>
+    <div class="lang-switcher"><button data-lang="ar" class="active">عربي</button><button data-lang="en">EN</button></div>
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button>
+  </div>
+</div></div>
+<nav class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="navbar-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="brand-text"><span class="brand-name">مقارئ البيان</span><span class="brand-sub">Maqari Al-Bayan</span></div></a>
+  <ul class="nav-menu" id="navMenu"><li><a href="index.html" class="nav-link">الرئيسية</a></li><li><a href="programs.html" class="nav-link">البرامج</a></li><li><a href="volunteer.html" class="nav-link">التطوع</a></li><li><a href="contact.html" class="nav-link">اتصل بنا</a></li></ul>
+  <div class="nav-actions"><a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a><button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button></div>
+</div></nav>
+
+<div class="page-header"><div class="container page-header-content"><h1>تسجيل طالب جديد</h1><nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><a href="programs.html">البرامج</a><span>/</span><span>تسجيل</span></nav></div></div>
+
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="register-grid">
+      <div class="register-card fade-in">
+        <h2>بيانات التسجيل</h2>
+
+        <!-- Step indicator -->
+        <div style="display:flex; gap:0; margin-bottom:32px; position:relative;">
+          <div style="flex:1; text-align:center;">
+            <div style="width:36px; height:36px; background:var(--primary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 6px; font-weight:700;">1</div>
+            <span style="font-size:0.75rem; color:var(--primary); font-weight:600;">البيانات</span>
+          </div>
+          <div style="flex:1; text-align:center;">
+            <div style="width:36px; height:36px; background:var(--light-gray); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 6px; color:var(--gray); font-weight:700;">2</div>
+            <span style="font-size:0.75rem; color:var(--gray);">البرنامج</span>
+          </div>
+          <div style="flex:1; text-align:center;">
+            <div style="width:36px; height:36px; background:var(--light-gray); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 6px; color:var(--gray); font-weight:700;">3</div>
+            <span style="font-size:0.75rem; color:var(--gray);">التأكيد</span>
+          </div>
+          <div style="position:absolute; top:18px; right:16%; left:16%; height:2px; background:var(--light-gray); z-index:0;"></div>
+        </div>
+
+        <form novalidate>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group"><label>الاسم الأول *</label><input type="text" placeholder="الاسم الأول" required></div>
+            <div class="form-group"><label>اسم العائلة *</label><input type="text" placeholder="اسم العائلة" required></div>
+          </div>
+          <div class="form-group"><label>البريد الإلكتروني *</label><input type="email" placeholder="example@email.com" required></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group"><label>رقم الجوال *</label><input type="tel" placeholder="+966 5X XXX XXXX" required></div>
+            <div class="form-group"><label>العمر</label><input type="number" placeholder="العمر بالسنوات" min="5" max="99"></div>
+          </div>
+          <div class="form-group"><label>الجنسية / الدولة *</label>
+            <select required>
+              <option value="">-- اختر الدولة --</option>
+              <option>إندونيسيا</option><option>ماليزيا</option><option>نيجيريا</option>
+              <option>فرنسا</option><option>المملكة المتحدة</option><option>كندا</option>
+              <option>أمريكا</option><option>تركيا</option><option>أخرى</option>
+            </select>
+          </div>
+          <div class="form-group"><label>لغتك الأم *</label>
+            <select required>
+              <option value="">-- اختر اللغة --</option>
+              <option>الإندونيسية</option><option>الإنجليزية</option><option>الفرنسية</option>
+              <option>الأردية</option><option>التركية</option><option>البنغالية</option>
+              <option>الهوسا</option><option>الإيطالية</option><option>أخرى</option>
+            </select>
+          </div>
+          <div class="form-group"><label>مستوى التلاوة الحالي</label>
+            <select>
+              <option>مبتدئ - لا أعرف الحروف العربية</option>
+              <option>مبتدئ - أعرف الحروف الأساسية</option>
+              <option>متوسط - أستطيع القراءة ببطء</option>
+              <option>متقدم - أقرأ بطلاقة</option>
+              <option>حافظ - أريد مراجعة التجويد</option>
+            </select>
+          </div>
+
+          <p style="font-weight:600; margin-bottom:12px; color:var(--primary-dark);">اختر البرنامج المناسب لك:</p>
+          <div class="program-select-grid" style="margin-bottom:20px;">
+            <div class="program-select-item active"><i class="fas fa-laptop"></i><span>التعليم عن بُعد</span></div>
+            <div class="program-select-item"><i class="fas fa-school"></i><span>الحلقات الحضورية</span></div>
+            <div class="program-select-item"><i class="fas fa-moon"></i><span>مشروع رمضان</span></div>
+            <div class="program-select-item"><i class="fas fa-child"></i><span>براعم القرآن</span></div>
+          </div>
+
+          <div class="form-group">
+            <label>الأوقات المفضلة للدراسة</label>
+            <select>
+              <option>الصباح (6 ص - 12 م)</option>
+              <option>الظهر (12 م - 4 م)</option>
+              <option>المساء (4 م - 8 م)</option>
+              <option>الليل (8 م - 12 ص)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea placeholder="أي معلومات إضافية تريد إخبارنا بها..." style="min-height:80px;"></textarea>
+          </div>
+
+          <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:0.85rem; color:var(--gray); margin-bottom:20px;">
+            <input type="checkbox" required style="margin-top:3px; flex-shrink:0;">
+            أوافق على <a href="#" style="color:var(--primary);">سياسة الخصوصية</a> وشروط التسجيل في برامج الجمعية
+          </label>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:1rem; padding:14px;">
+            <i class="fas fa-user-graduate"></i> تسجيل الآن
+          </button>
+        </form>
+      </div>
+
+      <div class="fade-in fade-in-delay-1">
+        <div class="sidebar-card" style="margin-bottom:20px;">
+          <h4>🎯 لماذا مقارئ البيان؟</h4>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+            <div style="display:flex; gap:10px; align-items:flex-start;"><i class="fas fa-check-circle" style="color:var(--primary); margin-top:2px; flex-shrink:0;"></i><span style="font-size:0.85rem;">معلمون متخصصون من حفظة القرآن</span></div>
+            <div style="display:flex; gap:10px; align-items:flex-start;"><i class="fas fa-check-circle" style="color:var(--primary); margin-top:2px; flex-shrink:0;"></i><span style="font-size:0.85rem;">تعليم بلغتك الأم</span></div>
+            <div style="display:flex; gap:10px; align-items:flex-start;"><i class="fas fa-check-circle" style="color:var(--primary); margin-top:2px; flex-shrink:0;"></i><span style="font-size:0.85rem;">جداول مرنة تناسب كل المناطق الزمنية</span></div>
+            <div style="display:flex; gap:10px; align-items:flex-start;"><i class="fas fa-check-circle" style="color:var(--primary); margin-top:2px; flex-shrink:0;"></i><span style="font-size:0.85rem;">مجانًا أو برسوم رمزية</span></div>
+            <div style="display:flex; gap:10px; align-items:flex-start;"><i class="fas fa-check-circle" style="color:var(--primary); margin-top:2px; flex-shrink:0;"></i><span style="font-size:0.85rem;">شهادات إتمام معتمدة</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" style="margin-bottom:20px;">
+          <h4>📊 إحصائيات مجتمعنا</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+            <div style="text-align:center; padding:14px; background:rgba(4,120,87,0.06); border-radius:var(--radius-md);"><span style="font-size:1.4rem; font-weight:800; color:var(--primary); display:block;">15k+</span><span style="font-size:0.75rem; color:var(--gray);">طالب نشط</span></div>
+            <div style="text-align:center; padding:14px; background:rgba(4,120,87,0.06); border-radius:var(--radius-md);"><span style="font-size:1.4rem; font-weight:800; color:var(--primary); display:block;">52+</span><span style="font-size:0.75rem; color:var(--gray);">دولة</span></div>
+            <div style="text-align:center; padding:14px; background:rgba(4,120,87,0.06); border-radius:var(--radius-md);"><span style="font-size:1.4rem; font-weight:800; color:var(--primary); display:block;">15+</span><span style="font-size:0.75rem; color:var(--gray);">لغة</span></div>
+            <div style="text-align:center; padding:14px; background:rgba(4,120,87,0.06); border-radius:var(--radius-md);"><span style="font-size:1.4rem; font-weight:800; color:var(--primary); display:block;">98%</span><span style="font-size:0.75rem; color:var(--gray);">رضا الطلاب</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" style="text-align:center; background:linear-gradient(135deg,var(--primary-dark),var(--primary));">
+          <i class="fas fa-headset" style="font-size:2rem; color:var(--gold-light); display:block; margin-bottom:12px;"></i>
+          <h4 style="color:white; margin-bottom:8px;">هل تحتاج مساعدة؟</h4>
+          <p style="color:rgba(255,255,255,0.8); font-size:0.82rem; margin-bottom:14px;">فريقنا جاهز لمساعدتك في اختيار البرنامج المناسب</p>
+          <a href="https://wa.me/966563435000" class="btn" style="background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.4); padding:9px 18px; font-size:0.85rem;"><i class="fab fa-whatsapp"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div class="footer-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="footer-brand-name">مقارئ البيان</div><p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية.</p><div class="footer-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+  <div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="programs.html">البرامج</a></li><li><a href="donate.html">تبرع الآن</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div>
+</div></div><div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 جمعية مقارئ البيان. جميع الحقوق محفوظة.</span></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/script.js"></script>
+<script src="js/enhancements.js"></script>
+</body>
+</html>

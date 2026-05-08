@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأخبار والمركز الإعلامي - مقارئ البيان</title>
+  <link rel="stylesheet" href="css/style.css">`n  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    .news-full-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .news-full-card { background: var(--white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); }
+    .news-full-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .news-full-card img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s; }
+    .news-full-card:hover img { transform: scale(1.06); }
+    .news-full-card .img-wrap { overflow: hidden; position: relative; }
+    .news-full-card .img-wrap .news-cat { position: absolute; top: 12px; right: 12px; background: var(--primary); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .news-full-card-body { padding: 20px; }
+    .news-full-card-body .date { font-size: 0.78rem; color: var(--gray); margin-bottom: 8px; }
+    .news-full-card-body h3 { font-size: 1rem; color: var(--dark); margin-bottom: 10px; line-height: 1.5; }
+    .news-full-card-body p { font-size: 0.85rem; color: var(--gray); margin-bottom: 14px; }
+    .news-full-card-body a { font-size: 0.82rem; color: var(--primary); font-weight: 600; }
+    .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 35px; justify-content: center; }
+    .filter-tab { padding: 9px 20px; border-radius: 30px; border: 1.5px solid rgba(0,0,0,0.12); color: var(--gray); font-family: inherit; font-size: 0.85rem; cursor: pointer; transition: var(--transition); }
+    .filter-tab.active, .filter-tab:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .testimonial-card { background: var(--white); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); position: relative; }
+    .testimonial-card::before { content: '\201C'; font-size: 4rem; color: var(--primary); opacity: 0.15; position: absolute; top: 10px; right: 20px; font-family: serif; line-height: 1; }
+    .testimonial-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.75; margin-bottom: 18px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-author .avatar { width: 42px; height: 42px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; }
+    .testimonial-author strong { display: block; font-size: 0.88rem; color: var(--dark); }
+    .testimonial-author span { font-size: 0.78rem; color: var(--gray); }
+    @media (max-width:900px) { .news-full-grid { grid-template-columns: 1fr 1fr; } .testimonials-grid { grid-template-columns: 1fr; } }
+    @media (max-width:600px) { .news-full-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner"><div class="topbar-left"><a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a></div><div class="topbar-right"><div class="topbar-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div><div class="lang-switcher"><button data-lang="ar" class="active">عربي</button><button data-lang="en">EN</button></div>`n      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button></div></div></div>
+<nav class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="navbar-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="brand-text"><span class="brand-name">مقارئ البيان</span><span class="brand-sub">Maqari Al-Bayan</span></div></a>
+  <ul class="nav-menu" id="navMenu">
+    <li class="nav-item"><a href="index.html" class="nav-link">الرئيسية</a></li>
+    <li class="nav-item"><a href="about.html" class="nav-link">عن الجمعية</a></li>
+    <li class="nav-item"><a href="programs.html" class="nav-link">البرامج والمشاريع</a></li>
+    <li class="nav-item"><a href="governance.html" class="nav-link">الحوكمة</a></li>
+    <li class="nav-item"><a href="volunteer.html" class="nav-link">التطوع</a></li>
+    <li class="nav-item"><a href="news.html" class="nav-link active">المركز الإعلامي</a></li>
+    <li class="nav-item"><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+  </ul>
+  <div class="nav-actions"><a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a><button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button></div>
+</div></nav>
+
+<div class="page-header"><div class="container page-header-content"><h1>المركز الإعلامي</h1><nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>المركز الإعلامي</span></nav></div></div>
+
+<!-- News -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">الأخبار</span><h2 class="section-title">آخر الأخبار والمستجدات</h2></div>
+    <div class="filter-tabs fade-in">
+      <button class="filter-tab active">الكل</button>
+      <button class="filter-tab">أخبار</button>
+      <button class="filter-tab">مبادرات</button>
+      <button class="filter-tab">شراكات</button>
+      <button class="filter-tab">تقارير</button>
+    </div>
+    <div class="news-full-grid">
+      <div class="news-full-card fade-in"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=500&auto=format&fit=crop" alt=""><span class="news-cat">أخبار</span></div><div class="news-full-card-body"><div class="date"><i class="far fa-calendar"></i> 12 مايو 2026</div><h3>إطلاق برنامج التعليم عن بُعد الجديد بـ 15 لغة</h3><p>أعلنت الجمعية عن إطلاق نسخة محدثة من برنامج التعليم عن بُعد تشمل 15 لغة عالمية جديدة...</p><a href="#">اقرأ المزيد ←</a></div></div>
+      <div class="news-full-card fade-in fade-in-delay-1"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?w=500&auto=format&fit=crop" alt=""><span class="news-cat">شراكة</span></div><div class="news-full-card-body"><div class="date"><i class="far fa-calendar"></i> 5 مايو 2026</div><h3>توقيع شراكة مع مركز الملك عبدالعزيز للحوار الوطني</h3><p>وقّعت جمعية مقارئ البيان اتفاقية شراكة استراتيجية مع مركز الملك عبدالعزيز...</p><a href="#">اقرأ المزيد ←</a></div></div>
+      <div class="news-full-card fade-in fade-in-delay-2"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=500&auto=format&fit=crop" alt=""><span class="news-cat">تقرير</span></div><div class="news-full-card-body"><div class="date"><i class="far fa-calendar"></i> 28 أبريل 2026</div><h3>التقرير الختامي لمشروع رمضان 1447هـ - نتائج استثنائية</h3><p>حقق مشروع رمضان القرآني لهذا العام نتائج استثنائية تجاوزت التوقعات...</p><a href="#">اقرأ المزيد ←</a></div></div>
+      <div class="news-full-card fade-in"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=500&auto=format&fit=crop" alt=""><span class="news-cat">مبادرة</span></div><div class="news-full-card-body"><div class="date"><i class="far fa-calendar"></i> 15 مارس 2026</div><h3>مبادرة "نور في كل بيت" لتعليم أبناء المجتمعات المسلمة</h3><p>أطلقت الجمعية مبادرة جديدة تستهدف الوصول إلى المسلمين في المناطق النائية...</p><a href="#">اقرأ المزيد ←</a></div></div>
+      <div class="news-full-card fade-in fade-in-delay-1"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=500&auto=format&fit=crop" alt=""><span class="news-cat">أخبار</span></div><div class="news-full-card-body"><div class="date"><i class="far fa-calendar"></i> 1 فبراير 2026</div><h3>افتتاح مكتب جديد للجمعية في جدة</h3><p>افتتحت الجمعية مكتبها الإقليمي الجديد في مدينة جدة لخدمة الطلاب في المنطقة...</p><a href="#">اقرأ المزيد ←</a></div></div>
+      <div class="news-full-card fade-in fade-in-delay-2"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=500&auto=format&fit=crop" alt=""><span class="news-cat">تقرير</span></div><div class="news-full-card-body"><div class="date"><i class="far fa-calendar"></i> 10 يناير 2026</div><h3>التقرير السنوي 2025: عام من الإنجازات</h3><p>يُقدم التقرير السنوي للعام 2025م لمحة شاملة عن الإنجازات والمستجدات...</p><a href="#">اقرأ المزيد ←</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section" style="background:var(--off-white);" id="testimonials">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">التزكيات</span><h2 class="section-title">ماذا يقول طلابنا</h2></div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in"><p>تخرجت من الجامعة في إندونيسيا وكنت حلمي أتعلم القرآن بشكل صحيح. من خلال جمعية مقارئ البيان، استطعت إتقان التجويد في ستة أشهر فقط مع أستاذ ممتاز.</p><div class="testimonial-author"><div class="avatar"><i class="fas fa-user"></i></div><div><strong>أحمد سوبهاني</strong><span>إندونيسيا 🇮🇩</span></div></div></div>
+      <div class="testimonial-card fade-in fade-in-delay-1"><p>As a Muslim born in France with no Arabic background, Maqari Al-Bayan gave me the opportunity to learn the Quran in the most professional way. My teacher was patient and very skilled.</p><div class="testimonial-author"><div class="avatar" style="background:var(--gold-dark);"><i class="fas fa-user"></i></div><div><strong>Fatima Mercier</strong><span>France 🇫🇷</span></div></div></div>
+      <div class="testimonial-card fade-in fade-in-delay-2"><p>جزاكم الله خيرًا جمعية مقارئ البيان. في نيجيريا كنا نبحث عن طريقة للتعلم وضيفقنا الحصول على معلم متخصص حتى وجدنا هذا البرنامج الرائع.</p><div class="testimonial-author"><div class="avatar" style="background:#059669;"><i class="fas fa-user"></i></div><div><strong>عبدالله إبراهيم</strong><span>نيجيريا 🇳🇬</span></div></div></div>
+      <div class="testimonial-card fade-in fade-in-delay-3"><p>Maqari Al-Bayan has been a blessing for our family. My children, who grew up in the UK, are now able to read Quran with proper Tajweed. The online program fits perfectly with our busy schedule.</p><div class="testimonial-author"><div class="avatar" style="background:#0891b2;"><i class="fas fa-user"></i></div><div><strong>Omar Hassan</strong><span>United Kingdom 🇬🇧</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="section" id="partners">
+  <div class="container">
+    <div class="section-header fade-in"><span class="section-tag">شركاء النجاح</span><h2 class="section-title">شركاؤنا في الرسالة</h2></div>
+    <div class="partners-track-wrap"><div class="partners-track" id="partnersTrack">
+      <div class="partner-logo">رابطة العالم الإسلامي</div>
+      <div class="partner-logo">وزارة الشؤون الإسلامية</div>
+      <div class="partner-logo">مجمع الملك فهد</div>
+      <div class="partner-logo">هيئة الهلال الأحمر</div>
+      <div class="partner-logo">مركز الملك عبدالعزيز</div>
+      <div class="partner-logo">صندوق الوقف الإسلامي</div>
+      <div class="partner-logo">الندوة العالمية للشباب</div>
+      <div class="partner-logo">المنظمة الإسلامية للتربية</div>
+    </div></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div class="footer-brand"><img src="images/logo.png" alt="مقارئ البيان"><div class="footer-brand-name">مقارئ البيان</div><p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية.</p><div class="footer-social"><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+  <div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">عن الجمعية</a></li><li><a href="programs.html">البرامج</a></li><li><a href="volunteer.html">التطوع</a></li><li><a href="donate.html">تبرع الآن</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div>
+  <div class="footer-col"><h4>المركز الإعلامي</h4><ul class="footer-links"><li><a href="news.html">الأخبار</a></li><li><a href="news.html#initiatives">المبادرات</a></li><li><a href="gallery.html">مكتبة الصور</a></li><li><a href="gallery.html#videos">مكتبة الفيديو</a></li><li><a href="news.html#partners">شركاء النجاح</a></li><li><a href="news.html#testimonials">التزكيات</a></li></ul></div>
+  <div class="footer-col"><h4>الحسابات البنكية</h4><div class="footer-bank"><label>بنك الراجحي</label><span>SA12 8000 0123 4567 8901 2345</span></div><div class="footer-bank"><label>البنك الأهلي</label><span>SA98 1000 0234 5678 9012 3456</span></div><div style="margin-top:14px;"><a href="donate.html" class="btn btn-gold" style="padding:10px 20px; font-size:0.85rem; width:100%; justify-content:center;"><i class="fas fa-heart"></i> تبرع الآن</a></div></div>
+</div></div><div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 جمعية مقارئ البيان. جميع الحقوق محفوظة.</span></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/script.js"></script>`n<script src="js/enhancements.js"></script>`n</body>
+</html>
+

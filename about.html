@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عن الجمعية - مقارئ البيان لتعليم القرآن</title>
+  <meta name="description" content="تعرف على جمعية مقارئ البيان - النشأة والتأسيس، الرؤية والرسالة، مجلس الإدارة، وفريق العمل.">
+  <link rel="stylesheet" href="css/style.css">`n  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    .vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px 0; }
+    .vision-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px 28px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); }
+    .vision-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .vision-card-icon { width: 70px; height: 70px; margin: 0 auto 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; }
+    .vision-card h3 { font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 12px; }
+    .vision-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .team-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); text-align: center; transition: var(--transition); border: 1px solid rgba(0,0,0,0.05); }
+    .team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .team-card-img { height: 180px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: rgba(255,255,255,0.3); }
+    .team-card-body { padding: 20px 16px; }
+    .team-card h4 { font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 5px; }
+    .team-card span { font-size: 0.8rem; color: var(--gray); }
+    .goals-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .goal-item { display: flex; gap: 14px; padding: 18px; background: var(--off-white); border-radius: var(--radius-md); border-right: 3px solid var(--primary); }
+    [dir="ltr"] .goal-item { border-right: none; border-left: 3px solid var(--primary); }
+    .goal-num { font-size: 1.5rem; font-weight: 800; color: var(--primary); opacity: 0.3; flex-shrink: 0; line-height: 1; }
+    .goal-text h4 { font-size: 0.92rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .goal-text p { font-size: 0.82rem; color: var(--gray); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .value-card { background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: var(--radius-md); padding: 28px; color: white; }
+    .value-card i { font-size: 1.8rem; margin-bottom: 14px; color: var(--gold-light); display: block; }
+    .value-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .value-card p { font-size: 0.82rem; opacity: 0.85; }
+    @media (max-width: 900px) { .vision-grid { grid-template-columns: 1fr 1fr; } .team-grid { grid-template-columns: 1fr 1fr; } .goals-list { grid-template-columns: 1fr; } .values-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .vision-grid, .team-grid, .values-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <a href="tel:+966563435000"><i class="fas fa-phone-alt"></i> +966-56-343-5000</a>
+      <a href="mailto:info@maqari-albayan.org.sa"><i class="fas fa-envelope"></i> info@maqari-albayan.org.sa</a>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-social">
+        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <div class="lang-switcher">
+        <button data-lang="ar" class="active">عربي</button>
+        <button data-lang="en">EN</button>
+      </div>`n      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي"></button>
+    </div>
+  </div>
+</div>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="images/logo.png" alt="مقارئ البيان">
+      <div class="brand-text"><span class="brand-name">مقارئ البيان</span><span class="brand-sub">Maqari Al-Bayan</span></div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link">الرئيسية</a></li>
+      <li class="nav-item"><a href="about.html" class="nav-link active">عن الجمعية <i class="fas fa-chevron-down arrow"></i></a>
+        <div class="dropdown">
+          <a href="#history"><i class="fas fa-landmark"></i> النشأة والتأسيس</a>
+          <a href="#vision"><i class="fas fa-eye"></i> الرؤية والرسالة</a>
+          <a href="#goals"><i class="fas fa-bullseye"></i> أهداف الجمعية</a>
+          <a href="#values"><i class="fas fa-star"></i> قيمنا</a>
+          <a href="#board"><i class="fas fa-users"></i> مجلس الإدارة</a>
+          <a href="#structure"><i class="fas fa-sitemap"></i> الهيكل التنظيمي</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="programs.html" class="nav-link">البرامج والمشاريع</a></li>
+      <li class="nav-item"><a href="governance.html" class="nav-link">الحوكمة</a></li>
+      <li class="nav-item"><a href="volunteer.html" class="nav-link">التطوع</a></li>
+      <li class="nav-item"><a href="news.html" class="nav-link">المركز الإعلامي</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="donate.html" class="btn-donate-nav"><i class="fas fa-heart"></i> تبرع الآن</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container page-header-content">
+    <h1>عن الجمعية</h1>
+    <nav class="breadcrumb">
+      <a href="index.html">الرئيسية</a>
+      <span>/</span>
+      <span>عن الجمعية</span>
+    </nav>
+  </div>
+</div>
+
+<!-- HISTORY SECTION -->
+<section class="section" id="history">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=700&auto=format&fit=crop" alt="تأسيس الجمعية" class="about-img-main">
+        <div class="about-badge-float">
+          <div class="badge-icon"><i class="fas fa-landmark"></i></div>
+          <div class="badge-text"><strong>2015</strong><span>سنة التأسيس</span></div>
+        </div>
+      </div>
+      <div class="about-content fade-in fade-in-delay-1">
+        <div class="section-header" style="text-align:right; margin-bottom:28px;">
+          <span class="section-tag">النشأة والتأسيس</span>
+          <h2 class="section-title">قصة انطلاق رسالة البيان</h2>
+        </div>
+        <p class="about-text">انطلقت جمعية <strong>مقارئ البيان</strong> عام 1436هـ (2015م) بمبادرة من نخبة من المهتمين بتعليم القرآن الكريم لغير الناطقين بالعربية، إيمانًا منهم بأن هذا القرآن الكريم ليس حكرًا على أمة بعينها، بل هو هدى للناس جميعًا.</p>
+        <p class="about-text">بدأت الجمعية بعدد محدود من الطلاب والمعلمين، ثم توسعت لتشمل آلاف المستفيدين في عشرات الدول حول العالم، مع الحفاظ على جودة التعليم وإتقان التجويد.</p>
+        <p class="about-text">حصلت الجمعية على ترخيصها الرسمي من وزارة الموارد البشرية والتنمية الاجتماعية بالمملكة العربية السعودية، وهي جمعية أهلية غير ربحية تعمل وفق أحكام نظام الجمعيات والمؤسسات الأهلية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section class="section" style="background:var(--off-white);" id="vision">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">الرؤية والرسالة</span>
+      <h2 class="section-title">نحو عالم يتلو كتاب الله</h2>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-card fade-in">
+        <div class="vision-card-icon" style="background:rgba(26,92,58,0.1);">
+          <i class="fas fa-eye" style="color:var(--primary);"></i>
+        </div>
+        <h3>رؤيتنا</h3>
+        <p>أن يكون لكل مسلم في العالم إمكانية تلاوة القرآن الكريم وحفظه وفهمه بغض النظر عن لغته الأم.</p>
+      </div>
+      <div class="vision-card fade-in fade-in-delay-1">
+        <div class="vision-card-icon" style="background:rgba(201,168,76,0.12);">
+          <i class="fas fa-bullhorn" style="color:var(--gold-dark);"></i>
+        </div>
+        <h3>رسالتنا</h3>
+        <p>تيسير تعليم القرآن الكريم تلاوةً وتجويدًا وحفظًا للناطقين بغير العربية من خلال برامج تعليمية متكاملة ومعلمين مؤهلين.</p>
+      </div>
+      <div class="vision-card fade-in fade-in-delay-2">
+        <div class="vision-card-icon" style="background:rgba(59,130,246,0.1);">
+          <i class="fas fa-star" style="color:#2563eb;"></i>
+        </div>
+        <h3>قيمنا</h3>
+        <p>الإخلاص، الجودة، الشمولية، التجديد، والشراكة - هذه هي القيم التي نسير عليها في كل ما نقدمه.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section class="section" id="goals">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">أهداف الجمعية</span>
+      <h2 class="section-title">ما نسعى إلى تحقيقه</h2>
+    </div>
+    <div class="goals-list">
+      <div class="goal-item fade-in"><span class="goal-num">01</span><div class="goal-text"><h4>تعليم القرآن تلاوةً وتجويدًا</h4><p>تقديم مناهج علمية معتمدة لتعليم التلاوة الصحيحة وأحكام التجويد.</p></div></div>
+      <div class="goal-item fade-in fade-in-delay-1"><span class="goal-num">02</span><div class="goal-text"><h4>حفظ القرآن الكريم</h4><p>مساعدة الطلاب على حفظ القرآن أو أجزاء منه بأساليب حديثة ومتنوعة.</p></div></div>
+      <div class="goal-item fade-in fade-in-delay-2"><span class="goal-num">03</span><div class="goal-text"><h4>التوسع الجغرافي</h4><p>الوصول إلى أكبر عدد من الدول والجنسيات لتعميم الفائدة.</p></div></div>
+      <div class="goal-item fade-in fade-in-delay-3"><span class="goal-num">04</span><div class="goal-text"><h4>تأهيل كوادر تعليمية</h4><p>تدريب وتأهيل معلمين متخصصين في تعليم القرآن لغير الناطقين.</p></div></div>
+      <div class="goal-item fade-in"><span class="goal-num">05</span><div class="goal-text"><h4>الشراكات الاستراتيجية</h4><p>بناء شراكات مع المنظمات الإسلامية والجهات الحكومية لتعزيز رسالة الجمعية.</p></div></div>
+      <div class="goal-item fade-in fade-in-delay-1"><span class="goal-num">06</span><div class="goal-text"><h4>الاستدامة المالية</h4><p>ضمان استمرارية برامج الجمعية من خلال التنويع في مصادر التمويل.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" style="background:var(--off-white);" id="values">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">قيمنا</span>
+      <h2 class="section-title">المبادئ التي تحكم عملنا</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-in"><i class="fas fa-heart"></i><h3>الإخلاص</h3><p>نعمل لوجه الله تعالى ونجعل رضاه غايتنا الأولى في كل ما نقدمه.</p></div>
+      <div class="value-card fade-in fade-in-delay-1" style="background:linear-gradient(135deg,#7c3aed,#9f67fa);"><i class="fas fa-medal"></i><h3>الجودة</h3><p>نلتزم بأعلى معايير الجودة في برامجنا التعليمية ومعلمينا المؤهلين.</p></div>
+      <div class="value-card fade-in fade-in-delay-2" style="background:linear-gradient(135deg,#c9a84c,#a88530);"><i class="fas fa-globe"></i><h3>الشمولية</h3><p>نرحب بكل مسلم بغض النظر عن جنسيته أو لغته أو مستواه التعليمي.</p></div>
+      <div class="value-card fade-in fade-in-delay-3" style="background:linear-gradient(135deg,#0891b2,#06b6d4);"><i class="fas fa-lightbulb"></i><h3>الابتكار</h3><p>نستخدم أحدث التقنيات وأساليب التعليم الحديثة لتيسير تعلم القرآن.</p></div>
+      <div class="value-card fade-in" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-handshake"></i><h3>الشراكة</h3><p>نؤمن بقوة التعاون مع الجهات المماثلة لتوسيع أثر رسالتنا.</p></div>
+      <div class="value-card fade-in fade-in-delay-1" style="background:linear-gradient(135deg,#dc2626,#ef4444);"><i class="fas fa-shield-alt"></i><h3>الأمانة</h3><p>نتعامل بشفافية ومسؤولية مع حقوق المتبرعين والمستفيدين على حد سواء.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section class="section" id="board">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">مجلس الإدارة</span>
+      <h2 class="section-title">قيادة الجمعية</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-in">
+        <div class="team-card-img"><i class="fas fa-user-tie"></i></div>
+        <div class="team-card-body">
+          <h4>أ. محمد بن عبدالله الغامدي</h4>
+          <span>رئيس مجلس الإدارة</span>
+        </div>
+      </div>
+      <div class="team-card fade-in fade-in-delay-1">
+        <div class="team-card-img" style="background:linear-gradient(135deg,#7c3aed,#9f67fa);"><i class="fas fa-user-tie"></i></div>
+        <div class="team-card-body">
+          <h4>د. فهد بن سالم القحطاني</h4>
+          <span>نائب رئيس مجلس الإدارة</span>
+        </div>
+      </div>
+      <div class="team-card fade-in fade-in-delay-2">
+        <div class="team-card-img" style="background:linear-gradient(135deg,#c9a84c,#a88530);"><i class="fas fa-user-tie"></i></div>
+        <div class="team-card-body">
+          <h4>أ. عبدالرحمن بن عمر الشهري</h4>
+          <span>أمين الصندوق</span>
+        </div>
+      </div>
+      <div class="team-card fade-in fade-in-delay-3">
+        <div class="team-card-img" style="background:linear-gradient(135deg,#0891b2,#06b6d4);"><i class="fas fa-user-tie"></i></div>
+        <div class="team-card-body">
+          <h4>أ. خالد بن سعد الزهراني</h4>
+          <span>عضو مجلس الإدارة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section section-sm" style="background:var(--off-white);" id="team">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">فريق العمل</span>
+      <h2 class="section-title">الكادر التنفيذي</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-in">
+        <div class="team-card-img" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-user"></i></div>
+        <div class="team-card-body"><h4>أ. يوسف العتيبي</h4><span>الرئيس التنفيذي</span></div>
+      </div>
+      <div class="team-card fade-in fade-in-delay-1">
+        <div class="team-card-img" style="background:linear-gradient(135deg,#dc2626,#ef4444);"><i class="fas fa-user"></i></div>
+        <div class="team-card-body"><h4>أ. نورة السلمي</h4><span>مديرة البرامج</span></div>
+      </div>
+      <div class="team-card fade-in fade-in-delay-2">
+        <div class="team-card-img" style="background:linear-gradient(135deg,#0891b2,#06b6d4);"><i class="fas fa-user"></i></div>
+        <div class="team-card-body"><h4>أ. أحمد الحربي</h4><span>مدير التقنية</span></div>
+      </div>
+      <div class="team-card fade-in fade-in-delay-3">
+        <div class="team-card-img" style="background:linear-gradient(135deg,#c9a84c,#a88530);"><i class="fas fa-user"></i></div>
+        <div class="team-card-body"><h4>أ. ريم المطيري</h4><span>مديرة التواصل والإعلام</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="مقارئ البيان">
+        <div class="footer-brand-name">مقارئ البيان</div>
+        <p class="footer-desc">جمعية خيرية أهلية غير ربحية مُرخَّصة بالمملكة العربية السعودية، تعمل على نشر تعليم القرآن الكريم للناطقين بغير العربية.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">عن الجمعية</a></li>
+        <li><a href="programs.html">البرامج والمشاريع</a></li>
+        <li><a href="governance.html">الحوكمة</a></li>
+        <li><a href="news.html">الأخبار</a></li>
+        <li><a href="volunteer.html">التطوع</a></li>
+        <li><a href="donate.html">تبرع الآن</a></li>
+        <li><a href="contact.html">اتصل بنا</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>البرامج</h4><ul class="footer-links">
+        <li><a href="programs.html#online">التعليم عن بُعد</a></li>
+        <li><a href="programs.html#inperson">الحلقات الحضورية</a></li>
+        <li><a href="programs.html#ramadan">مشروع رمضان</a></li>
+        <li><a href="programs.html#kids">براعم القرآن</a></li>
+        <li><a href="programs.html#teachers">تأهيل المعلمين</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>الحسابات البنكية</h4>
+        <div class="footer-bank"><label>بنك الراجحي</label><span>SA12 8000 0123 4567 8901 2345</span></div>
+        <div class="footer-bank"><label>البنك الأهلي</label><span>SA98 1000 0234 5678 9012 3456</span></div>
+        <div style="margin-top:14px;"><a href="donate.html" class="btn btn-gold" style="padding:10px 20px; font-size:0.85rem; width:100%; justify-content:center;"><i class="fas fa-heart"></i> تبرع الآن</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container footer-bottom-inner">
+    <span>© 2026 جمعية مقارئ البيان لتعليم القرآن. جميع الحقوق محفوظة.</span>
+    <span>جمعية خيرية مرخصة | <a href="governance.html">الحوكمة والشفافية</a></span>
+  </div></div>
+</footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/script.js"></script>`n<script src="js/enhancements.js"></script>`n</body>
+</html>
+
